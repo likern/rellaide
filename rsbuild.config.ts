@@ -102,5 +102,9 @@ export default defineConfig({
       version: '2022-03',
     },
   },
+  server: {
+    port: 7777,
+    host: 'localhost',
+  },
   // plugins: [pluginFoo()],
 });

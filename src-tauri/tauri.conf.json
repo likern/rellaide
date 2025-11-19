@@ -1,12 +1,13 @@
 {
-  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "$schema": "https://schema.tauri.app/config/2",
   "productName": "rust-course-website",
   "version": "0.1.0",
-  "identifier": "com.tauri.dev",
+  "identifier": "dev.pgdb",
   "build": {
-    "frontendDist": "../dist/",
+    "devUrl": "http://localhost:7777",
     "beforeDevCommand": "pnpm dev",
-    "beforeBuildCommand": "pnpm build"
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
   },
   "app": {
     "windows": [
