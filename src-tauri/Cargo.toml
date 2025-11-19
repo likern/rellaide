@@ -24,3 +24,14 @@ log = "0.4"
 tauri = { version = "2.9.2", features = [] }
 tauri-plugin-opener = "2"
 tauri-plugin-log = "2"
+tokio-postgres = { version = "0.7.13", features = ["with-serde_json-1"] }
+tokio = { version = "1.48.0", features = ["rt-multi-thread", "macros", "full"] }
+postgres-types = "0.2.9"
+deadpool-postgres = { version = "0.14.1", features = ["rt_tokio_1"] }
+dotenvy = "0.15"
+#specta = "=2.0.0-rc.22"
+#tauri-specta = { version = "=2.0.0-rc.21", features = ["derive", "javascript", "typescript"] }
+specta-typescript = "0.0.9"
+
+taurpc = "0.5.2"
+specta = { version = "=2.0.0-rc.22", features = ["derive", "serde_json"] }

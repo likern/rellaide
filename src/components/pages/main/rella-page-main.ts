@@ -80,6 +80,29 @@ export class RellaPageMain extends LitElement {
         transform: translateX(0);
         content-visibility: visible;
       }
+      .icon {
+      }
+      :host .timeline {
+        display: grid;
+        place-items: center;
+        padding: 4px;
+        width: fit-content;
+        aspect-ratio: 1 / 1;
+        font-size: 28px;
+        box-sizing: border-box;
+        border-radius: 12px;
+        border-width: 3px;
+        border-style: solid;
+        border-color: var(--wa-color-neutral-border-normal);
+
+        /*padding: 5px;*/
+        /*border-radius: 5px;*/
+        /*--flank-size: 100%;*/
+        /*background-color: purple;*/
+
+        /*flex: 1;*/
+        /*display: flex;*/
+      }
     `,
   ];
 
@@ -112,18 +135,28 @@ export class RellaPageMain extends LitElement {
     return html`
       <div class="grid-container">
         <div class="header-container">
-          <rella-button></rella-button>
+          <!--<wa-button
+            size="small"
+            appearance="filled-outlined"
+            variant="neutral"
+            style="width: 100%;"
+            >Connect</wa-button
+          >-->
         </div>
         <div class="left-column">
-          <rella-tree></rella-tree>
+          <!--<rella-tree></rella-tree>-->
         </div>
         <div class="right-column">
-          <rella-table class="table-container"></rella-table>
-          <rella-editor class="editor-container"></rella-editor>
+          <div class="timeline">
+            <wa-icon name="1"></wa-icon>
+            <wa-input></wa-input>
+          </div>
+          <!--<rella-table class="table-container"></rella-table>-->
+          <!--<rella-editor class="editor-container"></rella-editor>-->
         </div>
-        <div class="bottom-column">
+        <!--<div class="bottom-column">
           <rella-button></rella-button>
-        </div>
+        </div>-->
       </div>
       <main class="grid"></main>
     `;

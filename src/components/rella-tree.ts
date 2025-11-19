@@ -66,6 +66,85 @@ export class RellaTree extends LitElement {
         </wa-tree-item>
       </wa-tree>
 
+      <div class="button-group-toolbar">
+        <wa-button-group label="History">
+          <wa-button id="undo-button"
+            ><wa-icon name="undo" variant="solid" label="Undo"></wa-icon
+          ></wa-button>
+          <wa-button id="redo-button"
+            ><wa-icon name="redo" variant="solid" label="Redo"></wa-icon
+          ></wa-button>
+        </wa-button-group>
+
+        <wa-button-group label="Formatting">
+          <wa-button id="button-bold"
+            ><wa-icon name="bold" variant="solid" label="Bold"></wa-icon
+          ></wa-button>
+          <wa-button id="button-italic"
+            ><wa-icon name="italic" variant="solid" label="Italic"></wa-icon
+          ></wa-button>
+          <wa-button id="button-underline"
+            ><wa-icon
+              name="underline"
+              variant="solid"
+              label="Underline"
+            ></wa-icon
+          ></wa-button>
+        </wa-button-group>
+
+        <wa-button-group label="Alignment">
+          <wa-button id="button-align-left" size="small">
+            <wa-icon
+              name="align-left"
+              variant="solid"
+              label="Align Left"
+            ></wa-icon>
+          </wa-button>
+          <wa-button
+            size="small"
+            appearance="filled-outlined"
+            variant="neutral"
+            <!--style="width: 100%;"-->
+          >
+            <wa-icon
+              name="plus"
+              variant="regular"
+              label="Align Left"
+            ></wa-icon>
+          </wa-button>
+          <wa-button id="button-align-center">
+            <wa-icon
+              name="align-center"
+              variant="solid"
+              label="Align Center"
+            ></wa-icon>
+          </wa-button>
+          <wa-button id="button-align-right">
+            <wa-icon
+              name="align-right"
+              variant="solid"
+              label="Align Right"
+            ></wa-icon>
+          </wa-button>
+        </wa-button-group>
+      </div>
+
+      <wa-tooltip for="undo-button">Undo</wa-tooltip>
+      <wa-tooltip for="redo-button">Redo</wa-tooltip>
+      <wa-tooltip for="button-bold">Bold</wa-tooltip>
+      <wa-tooltip for="button-italic">Italic</wa-tooltip>
+      <wa-tooltip for="button-underline">Underline</wa-tooltip>
+
+      <wa-tooltip for="button-align-left">Align Left</wa-tooltip>
+      <wa-tooltip for="button-align-center">Align Center</wa-tooltip>
+      <wa-tooltip for="button-align-right">Align Right</wa-tooltip>
+
+      <!--<style>
+        .button-group-toolbar wa-button-group:not(:last-of-type) {
+          margin-right: var(--wa-space-xs);
+        }
+      </style>-->
+
       <!--<div>
         <rella-tree-button></rella-tree-button>
         <rella-tree-button></rella-tree-button>
