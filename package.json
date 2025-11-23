@@ -9,6 +9,7 @@
     "build": "rsbuild build",
     "preview": "rsbuild preview",
     "watch": "tsc --watch",
+    "tauri dev": "tauri dev",
     "preview:dev": "pnpm run build && rsbuild preview --dev",
     "test": "echo \"Error: no test specified\" && exit 1"
   },

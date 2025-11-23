@@ -29,7 +29,7 @@ pub struct Account {
     last_name: String,
 }
 
-#[procedures(export_to = "../src/api.ts")]
+#[procedures(export_to = "../src/api/api.ts")]
 pub trait RellaApi {
     async fn rella_get_accounts() -> Result<Vec<Account>, String>;
     async fn rella_pg_db_connect(conn_str: String) -> Result<String, String>;
