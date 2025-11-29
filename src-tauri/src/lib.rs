@@ -1,13 +1,20 @@
 // src/lib.rs или src/main.rs
-pub mod error;
+pub mod db;
 pub mod logging;
 pub mod postgres;
+pub mod postgresql;
 
 use postgres::{DatabaseAPI, PostgreSQL};
 use std::env;
-use tracing::{error, info, Level};
+use std::path::Path;
+use std::path::PathBuf;
+use std::sync::OnceLock;
+use tokio::sync::OnceCell;
+use tracing::{debug, error, info, Level};
 use tracing_subscriber::{fmt, prelude::*, EnvFilter};
 
+use db::appdb::AppDatabase;
+use duckdb::Connection;
 use std::sync::Arc;
 use std::sync::Once;
 use tauri::Manager;
@@ -26,14 +33,28 @@ use tokio::sync::Mutex;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    logging::init();
-    //init_tracing();
     info!("Application started");
+    logging::init();
+
     let pg = PostgreSQL {
         // db: Arc::new(Mutex::new(DbState::default())),
     };
 
     tauri::Builder::default()
+        .setup(|app| {
+            let dir_path = app.path().app_local_data_dir()?;
+            let dir_path = dir_path.canonicalize()?;
+            let exists = dir_path.try_exists()?;
+            if !exists {
+                debug!("create new directory: {}", dir_path.display());
+                std::fs::create_dir_all(&dir_path)?;
+            }
+
+            let appdb = AppDatabase::new(dir_path)?;
+            app.manage(appdb);
+
+            Ok(())
+        })
         // Логер — самый надёжный вариант, работает во всех версиях
         //.plugin(tauri_plugin_log::Builder::default().build())
         // Если очень нужен именно Info — можно так:

@@ -20,7 +20,7 @@ tauri-build = { version = "2.5.1", features = [] }
 [dependencies]
 serde_json = "1.0"
 serde = { version = "1.0", features = ["derive"] }
-tauri = { version = "2.9.2", features = [] }
+tauri = { version = "2.9.2", features = ["wry"] }
 tauri-plugin-opener = "2"
 tauri-plugin-log = "2"
 tokio-postgres = { version = "0.7.13", features = ["with-serde_json-1"] }
@@ -34,11 +34,11 @@ taurpc = "0.5.2"
 specta = { version = "=2.0.0-rc.22", features = ["derive", "serde_json"] }
 tracing = "0.1.41"
 tracing-subscriber = { version = "0.3.20", features = ["env-filter", "json", "fmt"] }
-
+duckdb = { version = "=1.4.2", features = ["bundled", "modern-full"] }
 [dev-dependencies]
 ctor = "0.6.1"
 once_cell = "1.21.3"
 tracing = "0.1.41"
 tracing-subscriber = { version = "0.3.20", features = ["env-filter", "json", "fmt"] }
 tokio = { version = "1.48.0", features = ["rt-multi-thread", "macros", "full"] }
-test-log = {version = "0.2.19", default-features = false, features = ["trace"]}
+test-log = {version = "0.2.19", default-features = false, features = ["trace"] }

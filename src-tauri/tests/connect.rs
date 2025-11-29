@@ -1,4 +1,4 @@
-use app_lib::{error::ConnectionError, postgres::Connection};
+use app_lib::postgresql::{Connection, ConnectionError};
 use tracing::{debug, error, info};
 
 #[tokio::test]
