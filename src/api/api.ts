@@ -4,8 +4,12 @@ import { createTauRPCProxy as createProxy, type InferCommandOutput } from 'taurp
 type TAURI_CHANNEL<T> = (response: T) => void
 
 
-const ARGS_MAP = { '':'{"rella_get_nothing":[]}' }
-export type Router = { "": {rella_get_nothing: () => Promise<string[]>} };
+export type ConnectionData = { host: string | null; port: string | null; dbname: string | null; user: string | null; password: string | null; options: string | null }
+
+export type DBError = { message: string; details: string | null }
+
+const ARGS_MAP = { '':'{"connect":["conn"]}' }
+export type Router = { "": {connect: (conn: ConnectionData) => Promise<string>} };
 
 
 export const createTauRPCProxy = () => createProxy<Router>(ARGS_MAP)

@@ -1,25 +1,20 @@
 // src/lib.rs или src/main.rs
+pub mod api;
+pub mod app;
+pub mod command;
 pub mod db;
 pub mod logging;
-pub mod postgres;
+pub mod lsp;
 pub mod postgresql;
+pub mod sys;
 
-use postgres::{DatabaseAPI, PostgreSQL};
-use std::env;
-use std::path::Path;
-use std::path::PathBuf;
-use std::sync::OnceLock;
-use tokio::sync::OnceCell;
-use tracing::{debug, error, info, Level};
-use tracing_subscriber::{fmt, prelude::*, EnvFilter};
-
+use crate::db::DatabaseAPI;
+use crate::postgresql::PostgreSQL;
 use db::appdb::AppDatabase;
-use duckdb::Connection;
-use std::sync::Arc;
-use std::sync::Once;
+use std::env;
 use tauri::Manager;
 use taurpc::create_ipc_handler;
-use tokio::sync::Mutex;
+use tracing::{debug, info};
 
 // fn init_tracing() {
 //     // Фильтр по env-var: RUST_LOG=debug,my_crate=trace cargo run
@@ -36,9 +31,7 @@ pub fn run() {
     info!("Application started");
     logging::init();
 
-    let pg = PostgreSQL {
-        // db: Arc::new(Mutex::new(DbState::default())),
-    };
+    let pg = PostgreSQL::new();
 
     tauri::Builder::default()
         .setup(|app| {
@@ -52,6 +45,18 @@ pub fn run() {
 
             let appdb = AppDatabase::new(dir_path)?;
             app.manage(appdb);
+
+            // let pool = Pool::from(
+            //     Some(String::from("localhost")),
+            //     Some(String::from("5432")),
+            //     Some(String::from("test")),
+            //     Some(String::from("vm")),
+            //     None,
+            //     None,
+            // );
+
+            // let pool = tauri::async_runtime::block_on(pool)?;
+            // app.manage(pool);
 
             Ok(())
         })

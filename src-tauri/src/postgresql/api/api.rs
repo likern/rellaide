@@ -1,86 +1,40 @@
-//use deadpool_postgres::{Client, Manager, ManagerConfig, Pool, Runtime};
-use crate::postgresql::{ClusterID, Connection};
-use postgres_types::Type;
-use serde::{Deserialize, Serialize};
-use serde_json::json;
-use serde_json::{Map, Value as JsonValue};
-use std::collections::HashMap;
-use std::error::Error;
-use std::fmt::format;
-use std::num::ParseIntError;
-use std::ops::Index;
-use std::str::FromStr;
-use std::sync::{Arc, Mutex};
-use taurpc::{procedures, resolvers};
-use tokio_postgres::Error as PgError;
-use tokio_postgres::{Client, Config, NoTls};
-use tracing::error;
-use tracing::info;
+use crate::{
+    db::DatabaseAPI,
+    postgresql::{ClusterID, ConnectionData, PostgreSQL},
+};
 
-pub struct RuntimeContext {
-    connections: HashMap<ClusterID, Connection>,
-    // Configuration for the database pool
-    //pub config: Config,
-    // Pool of connections for this database instance
-    //pub pool: Pool,
-    // All connection strings which were used for connecting
-    // to this database
-    // pub conn_strings: Vec<String>,
-}
+use taurpc::resolvers;
 
-#[derive(Serialize, Deserialize, specta::Type, Debug, Clone)]
-pub struct Account {
-    account_id: i32,
-    login: String,
-    first_name: String,
-    last_name: String,
-}
+// #[taurpc::ipc_type]
+// pub struct ConnectionData {
+//     host: Option<String>,
+//     port: Option<String>,
+//     dbname: Option<String>,
+//     user: Option<String>,
+//     password: Option<String>,
+//     options: Option<String>,
+// }
 
-#[procedures(export_to = "../src/api/api.ts")]
-pub trait DatabaseAPI {
-    async fn rella_get_nothing() -> Result<Vec<String>, String>;
-    // async fn rella_get_accounts() -> Result<Vec<Account>, String>;
-    // async fn save_conn_config(host: Option<String>, port: Option<String>, dbname: Option<String>, user: Option<String>, password: Option<String>, options: Option<String>) -> Result<String, Box<dyn Error>>;
-    // async fn rella_pg_db_run_sql(query: String) -> Result<Vec<serde_json::Value>, String>;
-}
-
-#[derive(Clone)] // обязятельно Clone
-pub struct PostgreSQL {
-    // pub state: Arc<tokio::sync::Mutex<State>>,
-}
+// pub struct PostgreState {
+//     connections: HashMap<ClusterID, HeartBeat>,
+//     // Configuration for the database pool
+//     //pub config: Config,
+//     // Pool of connections for this database instance
+//     //pub pool: Pool,
+//     // All connection strings which were used for connecting
+//     // to this database
+//     // pub conn_strings: Vec<String>,
+// }
 
 #[resolvers]
 impl DatabaseAPI for PostgreSQL {
-    async fn rella_get_nothing(self) -> Result<Vec<String>, String> {
-        //let t = Connection::new(host, port, dbname, user, password, options);
-        Ok(vec!["Hello".to_string(), "World".to_string()])
-    }
-
-    // async fn save_conn_config(self, host: Option<String>, port: Option<String>, dbname: Option<String>, user: Option<String>, password: Option<String>, options: Option<String>) -> Result<String, DatabaseContextError> {
-    //   let dbctx = DatabaseContext::from(host, port, dbname, user, password, options)?;
-    //   let state = self.state.lock().await;
-
-    //   let pg = Postgres::from(&conn_str).await.unwrap();
-    //   let client: Client = pg.pool.unwrap().get().await.unwrap();
-
-    //     let mut db = self.db.lock().await;
-
-    //     db.conn_str = Some(conn_str.clone());
-
-    //     // ← Этот способ работает ВО ВСЕХ версиях deadpool-postgres без исключений
-    //     let pg_config = conn_str.parse::<PgConfig>().map_err(|e| e.to_string())?;
-
-    //     let manager = Manager::new(pg_config, NoTls);
-
-    //     let pool = Pool::builder(manager)
-    //         .runtime(Runtime::Tokio1)
-    //         .build()
-    //         .map_err(|e| e.to_string())?;
-
-    //     db.pool = Some(pool);
-
-    //     Ok("connected".into())
+    // async fn rella_get_nothing(self) -> Result<Vec<String>, String> {
+    //     Ok(vec!["Hello".to_string(), "World".to_string()])
     // }
+
+    async fn connect(self, conn: ConnectionData) -> Result<(), ()> {
+        Ok(())
+    }
 
     // async fn rella_pg_db_run_sql(self, query: String) -> Result<Vec<JsonValue>, String> {
     //     let pool = self

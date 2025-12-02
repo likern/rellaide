@@ -1,7 +1,17 @@
+mod api;
 mod cluster_id;
-mod connection;
+mod conn;
+mod db;
 mod error;
+mod hbpool;
+mod lsp;
+mod pool;
 
+pub use api::*;
 pub use cluster_id::*;
-pub use connection::*;
+pub use conn::*;
+pub use db::*;
 pub use error::*;
+pub use hbpool::*;
+pub use lsp::*;
+pub use pool::*;

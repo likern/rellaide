@@ -1,6 +1,9 @@
 //import './index.css';
 import '@rella/css';
 
+import {setKitCode} from '@awesome.me/webawesome/dist/webawesome.loader.js';
+setKitCode('208c21c333');
+
 import {defineCustomElements} from '@revolist/revogrid/loader';
 defineCustomElements();
 
@@ -16,6 +19,11 @@ defineCustomElements();
 import '@awesome.me/webawesome/dist/styles/native.css';
 import '@awesome.me/webawesome/dist/styles/webawesome.css';
 import '@awesome.me/webawesome/dist/styles/themes/default.css';
+
+// <script type="module">
+//   import { setKitCode } from 'https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.0.0/dist-cdn/webawesome.loader.js';
+//   setKitCode('YOUR_KIT_CODE_HERE');
+// </script>
 
 // import '@awesome.me/webawesome/dist/components/button/button.js';
 // import '@awesome.me/webawesome/dist/components/icon/icon.js';

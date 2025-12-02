@@ -13,8 +13,12 @@ import {wa} from '@rella/css';
 
 import '@awesome.me/webawesome/dist/components/button/button.js';
 import '@awesome.me/webawesome/dist/components/split-panel/split-panel.js';
+import '@awesome.me/webawesome/dist/components/popover/popover.js';
+import '@awesome.me/webawesome/dist/components/textarea/textarea.js';
+import '@awesome.me/webawesome/dist/components/input/input.js';
 
 import './rella-grid';
+import '@rella/ui';
 
 @customElement('rella-page-main')
 export class RellaPageMain extends LitElement {
@@ -41,7 +45,7 @@ export class RellaPageMain extends LitElement {
         overflow: hidden;
       }
       .header-container {
-        background-color: magenta;
+        /*background-color: magenta;*/
       }
       .editor-container {
         flex: 1;
@@ -103,11 +107,24 @@ export class RellaPageMain extends LitElement {
         /*flex: 1;*/
         /*display: flex;*/
       }
+      :host wa-icon {
+        font-size: 24px;
+        /*--primary-color: green;
+        --secondary-color: gold;
+        --secondary-opacity: 1;*/
+      }
+      :host .button-group-toolbar {
+        /*background-color: orange;*/
+        padding: 4px;
+      }
     `,
   ];
 
   @state()
   accessor showDock = false;
+
+  @state()
+  accessor showConnectionPanel = false;
 
   constructor() {
     super();
@@ -135,6 +152,22 @@ export class RellaPageMain extends LitElement {
     return html`
       <div class="grid-container">
         <div class="header-container">
+          <wa-popover>
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+              <wa-input placeholder="Small" size="small">
+                <wa-icon name="house" slot="start"></wa-icon>
+                <wa-icon name="comment" slot="end"></wa-icon>
+              </wa-input>
+              <!--<wa-textarea placeholder="What's on your mind?" size="small" resize="none" rows="3"></wa-textarea>-->
+              <!--<wa-button variant="primary" size="small" data-popover="close"> Submit </wa-button>-->
+            </div>
+          </wa-popover>
+
+          <!--<wa-button id="popover__autofocus">
+            <wa-icon name="comment" slot="start"></wa-icon>
+            Feedback
+          </wa-button>-->
+
           <!--<wa-button
             size="small"
             appearance="filled-outlined"
@@ -142,17 +175,90 @@ export class RellaPageMain extends LitElement {
             style="width: 100%;"
             >Connect</wa-button
           >-->
+          <div class="button-group-toolbar">
+            <!--<wa-button-group label="History">
+              <wa-button id="undo-button"
+                ><wa-icon name="undo" variant="solid" label="Undo"></wa-icon
+              ></wa-button>
+              <wa-button id="redo-button"
+                ><wa-icon name="redo" variant="solid" label="Redo"></wa-icon
+              ></wa-button>
+            </wa-button-group>-->
+
+            <wa-button-group label="Formatting" style="display: flex; justify-content: flex-end;">
+              <wa-button id="button-new-connection" appearance="plain">
+                <!--<wa-icon name="bold" variant="neutral" label="Bold"></wa-icon>-->
+                <wa-icon
+                  name="database"
+                  family="duotone"
+                  variant="solid"
+                  <!--style="font-size: 24px; --primary-color: green; --secondary-color: gold; --secondary-opacity: 1.0;"-->
+                ></wa-icon>
+              </wa-button>
+              <database-popover></database-popover>
+              <!--<wa-button id="button-italic"
+                ><wa-icon
+                  name="italic"
+                  variant="neutral"
+                  label="Italic"
+                ></wa-icon
+              ></wa-button>-->
+              <!--<wa-button id="button-underline"
+                ><wa-icon
+                  name="underline"
+                  variant="neutral"
+                  label="Underline"
+                ></wa-icon
+              ></wa-button>-->
+            </wa-button-group>
+
+            <!--<wa-button-group label="Alignment">
+              <wa-button id="button-align-left">
+                <wa-icon
+                  name="align-left"
+                  variant="solid"
+                  label="Align Left"
+                ></wa-icon>
+              </wa-button>
+              <wa-button id="button-align-center">
+                <wa-icon
+                  name="align-center"
+                  variant="solid"
+                  label="Align Center"
+                ></wa-icon>
+              </wa-button>
+              <wa-button id="button-align-right">
+                <wa-icon
+                  name="align-right"
+                  variant="solid"
+                  label="Align Right"
+                ></wa-icon>
+              </wa-button>
+            </wa-button-group>-->
+          </div>
+
+          <!--<wa-tooltip for="undo-button">Undo</wa-tooltip>
+          <wa-tooltip for="redo-button">Redo</wa-tooltip>
+          <wa-tooltip for="button-bold">Bold</wa-tooltip>
+          <wa-tooltip for="button-italic">Italic</wa-tooltip>
+          <wa-tooltip for="button-underline">Underline</wa-tooltip>
+
+          <wa-tooltip for="button-align-left">Align Left</wa-tooltip>
+          <wa-tooltip for="button-align-center">Align Center</wa-tooltip>
+          <wa-tooltip for="button-align-right">Align Right</wa-tooltip>-->
+
+          <!--<style>
+            .button-group-toolbar wa-button-group:not(:last-of-type) {
+              margin-right: var(--wa-space-xs);
+            }
+          </style>-->
         </div>
         <div class="left-column">
           <!--<rella-tree></rella-tree>-->
         </div>
         <div class="right-column">
-          <div class="timeline">
-            <wa-icon name="1"></wa-icon>
-            <wa-input></wa-input>
-          </div>
-          <!--<rella-table class="table-container"></rella-table>-->
-          <!--<rella-editor class="editor-container"></rella-editor>-->
+          <rella-table class="table-container"></rella-table>
+          <rella-editor class="editor-container"></rella-editor>
         </div>
         <!--<div class="bottom-column">
           <rella-button></rella-button>

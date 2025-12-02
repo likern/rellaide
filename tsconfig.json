@@ -12,8 +12,10 @@
     "isolatedModules": true,
     "paths": {
       "@rella/mixins": ["./src/mixins"],
-      "@rella/css": ["./src/css"]
-    }
+      "@rella/css": ["./src/css"],
+      "@rella/ui": ["./src/components/elements"],
+      "@rella/api": ["./src/api"],
+    },
   },
-  "include": ["src/**/*", "test/**/*"]
+  "include": ["src/**/*", "test/**/*"],
 }

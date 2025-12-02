@@ -25,13 +25,13 @@ export class RellaPageStepper extends LitElement {
       ${unsafeCSS(wa)}
     `,
     css`
-      :host {
+      /*:host {
         transition: all 1s allow-discrete;
         --show-dock: 1;
         --dock-content-visibility: if(
           style(--show-dock: 1): visible; else: hidden;
         );
-      }
+      }*/
     `,
     css`
       .grid-container {
@@ -40,7 +40,7 @@ export class RellaPageStepper extends LitElement {
         height: 100vh;
         weight: 100vw;
       }
-      .header-container {
+      /*.header-container {
         background-color: magenta;
       }
       .editor-container {
@@ -62,9 +62,9 @@ export class RellaPageStepper extends LitElement {
       .bottom-column {
         grid-column: 1 / 3;
         background-color: orange;
-      }
+      }*/
 
-      :host .rella-panel {
+      /*:host .rella-panel {
         width: 300px;
         opacity: 0;
         transform: translateX(-100%);
@@ -74,30 +74,29 @@ export class RellaPageStepper extends LitElement {
           opacity 0.5s ease,
           transform 0.5s ease,
           content-visibility 0.5s allow-discrete;
-      }
-      :host .rella-panel.visible {
+      }*/
+      /*:host .rella-panel.visible {
         opacity: 1;
         transform: translateX(0);
         content-visibility: visible;
-      }
-      :host .step {
+      }*/
+      /*:host .step {
         display: flex;
         place-items: center;
         gap: 16px;
-      }
-      :host .input {
+      }*/
+      /*:host .input {
         box-sizing: border-box;
         border-color: var(--wa-color-neutral-border-normal);
-      }
-      :host .steps {
+      }*/
+      /*:host .steps {
         list-style: none;
         display: grid;
         gap: 48px;
-      }
-      :host .icon {
+      }*/
+      /*:host .icon {
         box-sizing: border-box;
         width: 48px;
-        /*flex: 1;*/
         display: grid;
         place-items: center;
         aspect-ratio: 1 / 1;
@@ -105,7 +104,7 @@ export class RellaPageStepper extends LitElement {
         border-width: 1px;
         border-style: solid;
         border-color: var(--wa-color-neutral-border-loud);
-      }
+      }*/
     `,
   ];
 
@@ -150,10 +149,10 @@ export class RellaPageStepper extends LitElement {
   }
 
   render() {
-    const dockClasses = {
-      'rella-panel': true,
-      visible: this.showDock,
-    };
+    // const dockClasses = {
+    //   'rella-panel': true,
+    //   visible: this.showDock,
+    // };
     return html`
       <form
         id="db-connect-form"
@@ -162,49 +161,60 @@ export class RellaPageStepper extends LitElement {
         style="height: fit-content;"
         @submit=${this.onSubmit}
       >
-        <fieldset name="hostname">
-          <div class="step">
-            <div class="wa-border-radius-m icon">
-              <wa-icon name="1"></wa-icon>
-            </div>
-            <wa-input with-clear class="input" placeholder="Имя хоста">
-              <wa-icon name="server" slot="end"></wa-icon>
-            </wa-input>
-          </div>
-        </fieldset>
-        <fieldset name="port" disabled>
-          <div class="step">
-            <div class="step">
-              <div class="wa-border-radius-m icon">
-                <wa-icon name="1"></wa-icon>
-              </div>
-              <wa-input with-clear class="input">
-                <wa-icon name="server" slot="end"></wa-icon>
-              </wa-input>
-            </div>
-          </div>
-        </fieldset>
-        <fieldset name="username" disabled>
-          <div class="step">
-            <div class="wa-border-radius-m icon">
-              <wa-icon name="1"></wa-icon>
-            </div>
-            <wa-input with-clear class="input">
-              <wa-icon name="server" slot="end"></wa-icon>
-            </wa-input>
-          </div>
-        </fieldset>
+        <wa-input
+          with-clear
+          class="input"
+          placeholder="Адрес кластера"
+          appearance="filled"
+        >
+          <wa-icon name="server" slot="start"></wa-icon>
+        </wa-input>
 
-        <fieldset name="password" disabled>
-          <div class="step">
-            <div class="wa-border-radius-m icon">
-              <wa-icon name="1"></wa-icon>
-            </div>
-            <wa-input with-clear class="input">
-              <wa-icon name="server" slot="end"></wa-icon>
-            </wa-input>
-          </div>
-        </fieldset>
+        <wa-input
+          with-clear
+          class="input"
+          appearance="filled"
+          placeholder="Порт"
+        >
+          <wa-icon name="hashtag" slot="start"></wa-icon>
+        </wa-input>
+
+        <wa-input
+          with-clear
+          class="input"
+          appearance="filled"
+          placeholder="Имя базы данных"
+        >
+          <wa-icon name="database" slot="start"></wa-icon>
+        </wa-input>
+
+        <wa-input
+          with-clear
+          class="input"
+          appearance="filled"
+          placeholder="Имя пользователя"
+        >
+          <wa-icon name="user" slot="start"></wa-icon>
+        </wa-input>
+
+        <wa-input
+          type="password"
+          class="input"
+          appearance="filled"
+          placeholder="Пароль"
+          with-clear
+        >
+          <wa-icon name="key" slot="start"></wa-icon>
+        </wa-input>
+
+        <wa-input
+          with-clear
+          class="input"
+          appearance="filled"
+          placeholder="Дополнительные опции"
+        >
+          <wa-icon name="angle-right" slot="start"></wa-icon>
+        </wa-input>
         <wa-button type="submit" variant="brand">Submit</wa-button>
       </form>
     `;

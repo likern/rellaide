@@ -6,3 +6,4 @@ export * from './rella-word-viewer';
 export * from './pages';
 export * from './rella-tree';
 export * from './buttons';
+export * from './elements';

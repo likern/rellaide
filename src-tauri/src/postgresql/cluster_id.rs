@@ -1,3 +1,4 @@
+#[derive(Eq, PartialEq, Hash, Copy, Clone)]
 pub struct ClusterID {
     id: i64,
 }

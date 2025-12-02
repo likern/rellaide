@@ -1,3 +1,17 @@
+use crate::db::appdb::AppDatabase;
+use deadpool_postgres::Pool;
+
+pub struct AppState {
+    localdb: AppDatabase,
+    pool: Pool,
+}
+
+impl AppState {
+    pub fn from(localdb: AppDatabase, pool: Pool) -> Self {
+        AppState { localdb, pool }
+    }
+}
+
 // use tauri::Manager;
 // use tracing::debug;
 
