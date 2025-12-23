@@ -11,7 +11,7 @@ pub mod sys;
 use crate::db::DatabaseAPI;
 use crate::postgresql::PostgreSQL;
 use db::appdb::AppDatabase;
-use std::env;
+use std::{env, time::Duration};
 use tauri::Manager;
 use taurpc::create_ipc_handler;
 use tracing::{debug, info};
@@ -31,7 +31,8 @@ pub fn run() {
     info!("Application started");
     logging::init();
 
-    let pg = PostgreSQL::new();
+    let duration = Duration::from_secs(30);
+    let pg = PostgreSQL::new(Some(duration));
 
     tauri::Builder::default()
         .setup(|app| {

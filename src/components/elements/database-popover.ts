@@ -8,6 +8,8 @@ import '@awesome.me/webawesome/dist/components/popover/popover.js';
 import '@awesome.me/webawesome/dist/components/input/input.js';
 import '@awesome.me/webawesome/dist/components/textarea/textarea.js';
 
+import {borderBoxReset} from '@rella/css';
+
 import {createTauRPCProxy} from '@rella/api';
 import type {ConnectionData} from '@rella/api';
 
@@ -15,62 +17,64 @@ const api = createTauRPCProxy();
 
 @customElement('database-popover')
 export class DatabasePopover extends LitElement {
-  static styles = css`
-    :host {
-      --form-gap: 1rem;
-      --field-gap: 0.5rem;
-      --border-radius: 0.5rem;
-      --input-bg: #f8f9fa;
-      --input-border: 1px solid #dee2e6;
-      --focus-color: #0d6efd;
-    }
-    .connection-form {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--form-gap);
-      max-width: min-content;
-      padding: 1rem;
-    }
+  static styles = [
+    borderBoxReset,
+    css`
+      :host {
+        --form-gap: 1rem;
+        --field-gap: 0.5rem;
+        --border-radius: 0.5rem;
+        --input-bg: #f8f9fa;
+        --input-border: 1px solid #dee2e6;
+        --focus-color: #0d6efd;
+      }
+      .connection-form {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--form-gap);
+        max-width: min-content;
+        padding: 1rem;
+      }
 
-    .host-port-row {
-      display: grid;
-      grid-template-columns: 3fr 1fr;
-      gap: var(--field-gap);
-      grid-column: 1; /* Занимает всю ширину родителя */
-    }
+      .host-port-row {
+        display: grid;
+        grid-template-columns: 3fr 1fr;
+        gap: var(--field-gap);
+        grid-column: 1; /* Занимает всю ширину родителя */
+      }
 
-    .form-field {
-      display: contents; /* "Распределяет" содержимое в Grid-родителя для минимального DOM-воздействия */
-    }
+      .form-field {
+        display: contents; /* "Распределяет" содержимое в Grid-родителя для минимального DOM-воздействия */
+      }
 
-    .form-field label {
-      display: block;
-      margin-bottom: 0.25rem;
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: #6c757d;
-    }
+      .form-field label {
+        display: block;
+        margin-bottom: 0.25rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #6c757d;
+      }
 
-    .form-field input {
-      display: block;
-      width: 100%; /* Заполняет Grid-клетку */
-      padding: 0.5rem;
-      border: var(--input-border);
-      border-radius: var(--border-radius);
-      background: var(--input-bg);
-      font-size: 1rem;
-      transition:
-        border-color 0.15s ease,
-        box-shadow 0.15s ease; /* Минимальная анимация, без GPU-ускорения */
-    }
+      .form-field input {
+        display: block;
+        width: 100%; /* Заполняет Grid-клетку */
+        padding: 0.5rem;
+        border: var(--input-border);
+        border-radius: var(--border-radius);
+        background: var(--input-bg);
+        font-size: 1rem;
+        transition:
+          border-color 0.15s ease,
+          box-shadow 0.15s ease; /* Минимальная анимация, без GPU-ускорения */
+      }
 
-    .form-field input:focus-visible {
-      outline: none;
-      border-color: var(--focus-color);
-      box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
-    }
+      .form-field input:focus-visible {
+        outline: none;
+        border-color: var(--focus-color);
+        box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+      }
 
-    /*.connect-btn {
+      /*.connect-btn {
       grid-column: 1;
       padding: 0.75rem 1rem;
       background: var(--focus-color);
@@ -83,21 +87,21 @@ export class DatabasePopover extends LitElement {
       transition: background-color 0.15s ease;
     }*/
 
-    .connect-btn:hover {
-      background: #0b5ed7;
-    }
+      .connect-btn:hover {
+        background: #0b5ed7;
+      }
 
-    .connect-btn:active {
-      transform: translateY(1px); /* Легкий feedback без JS */
-    }
+      .connect-btn:active {
+        transform: translateY(1px); /* Легкий feedback без JS */
+      }
 
-    /* Адаптивность: на мобильных — все вертикально */
-    /*@media (max-width: 480px) {
+      /* Адаптивность: на мобильных — все вертикально */
+      /*@media (max-width: 480px) {
       .host-port-row {
         grid-template-columns: 1fr;
       }
     }*/
-    /*.main {
+      /*.main {
       min-width: 20rem;
       max-width: 40rem;
       display: grid;
@@ -115,24 +119,25 @@ export class DatabasePopover extends LitElement {
       gap: 1rem;
       grid-column: 1;
     }*/
-    /*.popover-content:last-child {
+      /*.popover-content:last-child {
       justify-self: start;
       align-self: start;
       width: min-content;
       height: min-content;
     }*/
-    wa-input,
-    wa-textarea {
-      /*width: 100%;*/
-    }
-    wa-button {
-      /*align-self: flex-end;*/
-    }
-    fieldset {
-      all: unset;
-      /*border: none;*/
-    }
-  `;
+      wa-input,
+      wa-textarea {
+        /*width: 100%;*/
+      }
+      wa-button {
+        /*align-self: flex-end;*/
+      }
+      fieldset {
+        all: unset;
+        /*border: none;*/
+      }
+    `,
+  ];
 
   /**
    * Reactive property for popover open state.

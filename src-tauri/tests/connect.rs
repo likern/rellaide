@@ -1,4 +1,10 @@
-use app_lib::postgresql::{CreatePoolError, HeartBeat, HeartBeatPool};
+use std::time::Duration;
+
+use app_lib::{
+    db::{DBError, DatabaseAPI},
+    postgresql::{ConnectionData, CreatePoolError, HeartBeat, HeartBeatPool, PostgreSQL},
+};
+use tokio_postgres::error::DbError;
 use tracing::{debug, error, info};
 
 // #[tokio::test]
@@ -29,35 +35,45 @@ use tracing::{debug, error, info};
 //     Ok(())
 // }
 
+// At the end of the test we should see
+// eleven heartbeats at log
 #[tokio::test]
 #[test_log::test]
-async fn test_heart_beat_to_localhost() -> Result<(), CreatePoolError> {
+async fn test_heart_beat_to_localhost() -> Result<(), DBError> {
     // info!(test_id = "postgres_001", "Starting connection test");
     // Если команда async, используйте tokio::spawn или await
     // debug!(test_id = "postgres_001", "Starting connection test");
+    tokio::time::pause();
 
-    let heart_beat = HeartBeat::from(
-        Some(String::from("localhost")),
-        Some(String::from("5432")),
-        Some(String::from("test")),
-        Some(String::from("vm")),
-        None,
-        None,
-    )
-    .await?;
-    let heart_beat_pool = HeartBeatPool::new();
-    let cluster_id = heart_beat.cluster_id;
-    heart_beat_pool.add_heartbeat(cluster_id, heart_beat).await;
-    //let t = HeartBeatPool;
-    // debug!(test_id = "postgres_001", "Finishing connection test");
+    let duration = Duration::from_secs(1);
+    let pg = PostgreSQL::new(Some(duration));
+    let conn = ConnectionData {
+        host: Some(String::from("localhost")),
+        port: Some(String::from("5432")),
+        dbname: Some(String::from("test")),
+        user: Some(String::from("vm")),
+        password: None,
+        options: None,
+    };
 
-    // let err = std::io::Error::new(std::io::ErrorKind::Other, "Example error");
-    // error!(error = %err, module = "main", "Handled error");
+    let pg = pg.connect(conn).await?;
 
-    // if let Err(err) = result {
-    //     // tracing::info!("connection error!!!!!!!");
-    //     error!("[ERROR]: {}", err);
-    //     return Err(err);
-    // }
+    for _ in 0..10 {
+        tokio::task::yield_now().await;
+    }
+
+    for _ in 0..11 {
+        tokio::time::advance(duration).await;
+        // tokio::task::yield_now().await;
+
+        for _ in 0..5 {
+            tokio::task::yield_now().await;
+        }
+    }
+
+    for _ in 0..100 {
+        tokio::task::yield_now().await;
+    }
+
     Ok(())
 }

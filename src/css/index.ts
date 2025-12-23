@@ -8,3 +8,5 @@ export const wa = utils;
 
 // Tabler css file
 export const tabler = tablercss;
+
+export * from './reset';

@@ -1,4 +1,4 @@
-//import './index.css';
+import './css/reset.css';
 import '@rella/css';
 
 import {setKitCode} from '@awesome.me/webawesome/dist/webawesome.loader.js';

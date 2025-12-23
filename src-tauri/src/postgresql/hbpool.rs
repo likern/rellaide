@@ -1,18 +1,68 @@
-use crate::postgresql::{ClusterID, CreatePoolError};
+use crate::postgresql::ServerStatus;
+use crate::postgresql::{ClusterID, ConnectionData, CreatePoolError};
 use deadpool_postgres::{
     Config as DeadPoolConfig, Manager, ManagerConfig, RecyclingMethod, Runtime,
 };
+use futures::future::join_all;
+use tokio::task::JoinHandle;
+
 use std::collections::HashMap;
 use std::str::FromStr;
-use std::sync::Arc;
+use std::sync::{Arc, Mutex, PoisonError};
 use std::time::Duration;
+use tokio::time::timeout;
+use tokio_util::sync::CancellationToken;
 
+use futures::stream;
+use futures::StreamExt;
+use tokio::select;
+use tokio::time::{interval, Interval};
 use tokio_postgres::NoTls;
+use tokio_stream::wrappers::IntervalStream;
+use tracing::error;
 use tracing::info;
+use tracing::warn;
+
+use deadpool_postgres::CreatePoolError as DeadpoolCreatePoolError;
+use deadpool_postgres::PoolError as DeadpoolPoolError;
 
 const POOL_SIZE: usize = 1;
 const WAIT_TIMEOUT: Option<Duration> = Some(Duration::from_secs(10));
 const RUNTIME: Runtime = Runtime::Tokio1;
+const FOR_EACH_LIMIT: usize = 8;
+
+#[derive(Debug)]
+pub enum HeartBeatStatus {
+    Healthy,
+    Unhealthy,
+    Cancelled,
+    Timeout,
+}
+
+#[derive(Debug, serde::Serialize)]
+pub enum HeartBeatError {
+    CheckError(String),
+    ConnectionError(String),
+    InvalidPool(String),
+    InvalidConnection(String),
+    InternalError(String),
+}
+
+impl From<DeadpoolPoolError> for HeartBeatError {
+    fn from(err: DeadpoolPoolError) -> Self {
+        let details = Some(err.to_string());
+        let message = String::from("Failed to get connection (client) from connection pool");
+        HeartBeatError::InvalidPool(message)
+    }
+}
+
+impl From<tokio_postgres::Error> for HeartBeatError {
+    fn from(err: tokio_postgres::Error) -> Self {
+        let details = Some(err.to_string());
+        let message = String::from("Failed to connect to database");
+        HeartBeatError::InternalError(message)
+    }
+}
 
 pub struct HeartBeat {
     // Unique identifier for PostgreSQL cluster
@@ -23,10 +73,60 @@ pub struct HeartBeat {
     config: DeadPoolConfig,
     // Actual async pool of connections to PostgreSQL cluster
     pool: deadpool_postgres::Pool,
+    cancel_token: Option<CancellationToken>,
 }
 
 impl HeartBeat {
-    pub async fn from(
+    pub async fn check(&self) -> Result<HeartBeatStatus, HeartBeatError> {
+        let token = match &self.cancel_token {
+            Some(t) => t,
+            None => {
+                return Err(HeartBeatError::CheckError(
+                    "No cancellation token found".to_string(),
+                ))
+            }
+        };
+
+        select! {
+          _ = token.cancelled() => {
+            Ok(HeartBeatStatus::Cancelled)
+          }
+          client = self.pool.get() => {
+            let mut rows = client?.query("SELECT 1 AS col;", &[]).await?;
+            info!("heart beat: {:?}", rows);
+            let row = match rows.pop() {
+                Some(row) => row,
+                None => {
+                  error!(
+                      name = "check",
+                      component = "heartbeat",
+                      message = format!("unexpected return value from heart beat query: {:?}", rows)
+                  );
+                  return Err(HeartBeatError::CheckError("heart beat error".to_string()))
+                }
+            };
+
+            // FIXME: Add more robust check
+
+            //let id: i64 = rows[0].get("col");
+            Ok(HeartBeatStatus::Healthy)
+          }
+        }
+    }
+
+    pub async fn from(conn: ConnectionData) -> Result<Self, CreatePoolError> {
+        HeartBeat::from_raw(
+            conn.host,
+            conn.port,
+            conn.dbname,
+            conn.user,
+            conn.password,
+            conn.options,
+        )
+        .await
+    }
+
+    pub async fn from_raw(
         host: Option<String>,
         port: Option<String>,
         dbname: Option<String>,
@@ -77,28 +177,136 @@ impl HeartBeat {
             cluster_id,
             config,
             pool,
+            cancel_token: None,
         };
 
         Ok(conn)
     }
+
+    pub fn set_cancel_token(&mut self, token: CancellationToken) {
+        self.cancel_token = Some(token);
+    }
 }
 
-#[derive(Clone)]
 pub struct HeartBeatPool {
-    pool: Arc<tokio::sync::RwLock<HashMap<ClusterID, HeartBeat>>>,
+    pool: tokio::sync::RwLock<HashMap<ClusterID, HeartBeat>>,
+    duration: Duration,
+    // parent cancellation token
+    cancel_token: CancellationToken,
+    task_handle: Mutex<Option<JoinHandle<()>>>,
+    // stream: IntervalStream,
 }
 
 impl HeartBeatPool {
-    pub fn new() -> Self {
+    pub fn new(duration: Duration) -> Self {
         let hm = HashMap::new();
         let rwlock = tokio::sync::RwLock::new(hm);
+        let cancel_token = CancellationToken::new();
+        let task_handle = Mutex::new(None);
+
+        // let interval = interval(duration);
+        // let stream = IntervalStream::new(interval);
 
         HeartBeatPool {
-            pool: Arc::new(rwlock),
+            pool: rwlock,
+            duration,
+            cancel_token,
+            task_handle, // stream,
         }
     }
 
-    pub async fn add_heartbeat(&self, cluster_id: ClusterID, heartbeat: HeartBeat) {
+    pub async fn run_one_check(
+        self: Arc<Self>,
+        heart_beat: &HeartBeat,
+    ) -> ServerStatus<HeartBeatStatus, HeartBeatError> {
+        let res = timeout(self.duration, async move {
+            let res = heart_beat.check().await;
+            res
+        })
+        .await;
+
+        match res {
+            Ok(val) => val,
+            // Will check if the heartbeat is successful
+            // at the next heartbeat
+            Err(err) => {
+                warn!(
+                    name = "timeout",
+                    component = "heartbeat",
+                    message = format!("timeout for waiting heartbeat result"),
+                    error = err.to_string()
+                );
+
+                ServerStatus::Ok(HeartBeatStatus::Timeout)
+            }
+        }
+    }
+
+    pub async fn start(self: Arc<Self>) -> Option<()> {
+        let self_clone = self.clone();
+
+        let task_handle = tokio::spawn(async move {
+            let interval = interval(self_clone.duration);
+            let stream = IntervalStream::new(interval);
+            let res = stream.for_each(|instant| async {
+                // let pool = self.pool.clone();
+                let hm = self_clone.pool.read().await;
+                let res = hm.values().map(async |heart_beat| heart_beat.check().await);
+                let res = join_all(res.collect::<Vec<_>>()).await;
+                res.iter().for_each(|r| match r {
+                    Ok(status) => {
+                        info!(
+                            name = "heartbeat",
+                            component = "heartbeat",
+                            message = format!("heartbeat succeeded"),
+                            status = format!("{:?}", status)
+                        );
+                    }
+                    Err(err) => {
+                        warn!(
+                            name = "heartbeat",
+                            component = "heartbeat",
+                            message = format!("heartbeat failed"),
+                        );
+                    }
+                });
+                ()
+            });
+            res.await;
+        });
+
+        let mut mutex_guard = self
+            .task_handle
+            .lock()
+            .inspect_err(|poison| {
+                error!(
+                    name = "mutex",
+                    component = "heartbeat",
+                    message = format!("error while acquiring mutex"),
+                    error = poison.to_string()
+                );
+            })
+            .unwrap();
+
+        *mutex_guard = Some(task_handle);
+        Some(())
+    }
+
+    pub async fn stop(self: Arc<Self>) {
+        self.cancel_token.cancel()
+    }
+
+    // pub async fn schedule_heartbeat(&self) {
+    //     let mut pool = self.pool.write().await;
+    //     for (cluster_id, heartbeat) in pool.iter_mut() {
+    //         heartbeat.schedule_heartbeat().await;
+    //     }
+    // }
+
+    pub async fn add_heartbeat(self: Arc<Self>, cluster_id: ClusterID, mut heartbeat: HeartBeat) {
+        let child_token = self.cancel_token.child_token();
+        heartbeat.set_cancel_token(child_token);
+
         let mut pool = self.pool.write().await;
         pool.insert(cluster_id, heartbeat);
     }

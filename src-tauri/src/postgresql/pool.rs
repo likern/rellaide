@@ -68,7 +68,7 @@ impl DatabasePool {
             .query("SELECT current_database() as name;", &[])
             .await?;
 
-        let dbname: String = rows[0].get("dbname");
+        let dbname: String = rows[0].get("name");
 
         info!("connected database name: {}", dbname);
 
@@ -86,9 +86,8 @@ impl DatabasePool {
 
 pub type HMClusterPool = HashMap<Key, DatabasePool>;
 
-#[derive(Clone)]
 pub struct ClusterPool {
-    hm: Arc<tokio::sync::RwLock<HMClusterPool>>,
+    hm: tokio::sync::RwLock<HMClusterPool>,
 }
 
 impl ClusterPool {
@@ -96,9 +95,7 @@ impl ClusterPool {
         let hm = HMClusterPool::new();
         let rwlock = tokio::sync::RwLock::new(hm);
 
-        ClusterPool {
-            hm: Arc::new(rwlock),
-        }
+        ClusterPool { hm: rwlock }
     }
 
     pub async fn add_pool(&self, key: Key, dbpool: DatabasePool) {

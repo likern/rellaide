@@ -39,6 +39,7 @@
   "dependencies": {
     "@awesome.me/kit-208c21c333": "^1.0.3",
     "@awesome.me/webawesome": "3.0.0",
+    "@awesome.me/webawesome-pro": "3.1.0",
     "@electric-sql/pglite": "^0.3.14",
     "@revolist/revogrid": "^4.19.4",
     "@tabler/core": "^1.4.0",

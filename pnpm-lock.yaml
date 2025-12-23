@@ -14,6 +14,9 @@ importers:
       '@awesome.me/webawesome':
         specifier: 3.0.0
         version: 3.0.0(@floating-ui/utils@0.2.10)(@types/react@19.2.2)
+      '@awesome.me/webawesome-pro':
+        specifier: 3.1.0
+        version: 3.1.0(@floating-ui/utils@0.2.10)(@types/react@19.2.2)
       '@electric-sql/pglite':
         specifier: ^0.3.14
         version: 0.3.14
@@ -76,6 +79,10 @@ packages:
   '@awesome.me/kit-208c21c333@1.0.3':
     resolution: {integrity: sha512-SqEscjAz3f1ujx9tBrTzKj/gbI1QR/MP6gyL/Sme7TpWQT1Ral0vOXXEuUX1fr85rRbRvY1rR0RvjeyzZWVtsQ==}
     engines: {node: '>=16'}
+
+  '@awesome.me/webawesome-pro@3.1.0':
+    resolution: {integrity: sha512-+l4bAh0haOEe2+rN8cWg+bwtqDfEmjwjjetd3k6S2xCDYtoIdGVhOYPb9TRLXqWBeZRdToZyjT0d41Azqm5uiA==}
+    engines: {node: '>=14.17.0'}
 
   '@awesome.me/webawesome@3.0.0':
     resolution: {integrity: sha512-KLxAiSV9hH+bB8OkpaZUA9zNgBu6G1cXirsE0VWmdS/jtpup1Wf1aC7yGYjPSi/61BVUqk8geA4oylt4oLdmlQ==}
@@ -611,6 +618,21 @@ snapshots:
   '@awesome.me/kit-208c21c333@1.0.3':
     dependencies:
       '@fortawesome/fontawesome-common-types': 7.1.0
+
+  '@awesome.me/webawesome-pro@3.1.0(@floating-ui/utils@0.2.10)(@types/react@19.2.2)':
+    dependencies:
+      '@ctrl/tinycolor': 4.1.0
+      '@floating-ui/dom': 1.7.4
+      '@lit/react': 1.0.8(@types/react@19.2.2)
+      '@shoelace-style/animations': 1.2.0
+      '@shoelace-style/localize': 3.2.1
+      composed-offset-position: 0.0.6(@floating-ui/utils@0.2.10)
+      lit: 3.3.1
+      nanoid: 5.1.6
+      qr-creator: 1.0.0
+    transitivePeerDependencies:
+      - '@floating-ui/utils'
+      - '@types/react'
 
   '@awesome.me/webawesome@3.0.0(@floating-ui/utils@0.2.10)(@types/react@19.2.2)':
     dependencies:
