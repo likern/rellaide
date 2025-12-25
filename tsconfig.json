@@ -1,13 +1,13 @@
 {
   "compilerOptions": {
-    "lib": ["ES2023", "DOM"],
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "target": "ES2024",
     "rootDir": "src",
     "outDir": "dist",
     "experimentalDecorators": false,
     "useDefineForClassFields": true,
     "moduleResolution": "bundler",
-    "module": "ES2022",
+    "module": "ESNext",
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
     "paths": {

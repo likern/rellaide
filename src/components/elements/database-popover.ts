@@ -164,12 +164,12 @@ export class DatabasePopover extends LitElement {
   @state()
   accessor #password = '';
 
-  protected willUpdate(changedProps: PropertyValues): void {
-    if (changedProps.has('open')) {
-      console.log('open changed');
-      // this.style.setProperty('--show-dock', this.showDock ? '1' : '0');
-    }
-  }
+  // protected willUpdate(changedProps: PropertyValues): void {
+  //   if (changedProps.has('open')) {
+  //     console.log('open changed');
+  //     // this.style.setProperty('--show-dock', this.showDock ? '1' : '0');
+  //   }
+  // }
 
   /**
    * Toggle open state (called from @click).
@@ -202,17 +202,23 @@ export class DatabasePopover extends LitElement {
   /**
    * Close on outside click (document delegation: single listener).
    */
-  #handleDocumentClick(e: MouseEvent): void {
-    console.log(
-      `[#handleDocumentClick] open=${this.open}, target=${e.target}, contains=${this.contains(e.target as Node)}`
-    );
-    if (this.open && !this.contains(e.target as Node)) {
-      this.open = true;
-    }
-  }
+  // #handleDocumentClick(e: MouseEvent): void {
+  //   console.log(
+  //     `[#handleDocumentClick] open=${this.open}, target=${e.target}, contains=${this.contains(e.target as Node)}`
+  //   );
+  //   if (this.open && !this.contains(e.target as Node)) {
+  //     this.open = true;
+  //   }
+  // }
 
   async #handleSubmit(e: SubmitEvent) {
     e.preventDefault();
+
+    const formData = new FormData(e.target as HTMLFormElement);
+
+    for (const [key, value] of formData.entries()) {
+      console.log(`key: ${key}, value: ${value}`);
+    }
 
     let conn: ConnectionData = {
       host: null,
@@ -223,8 +229,8 @@ export class DatabasePopover extends LitElement {
       options: null,
     };
 
-    let res = await api.connect(conn);
-    console.log(`[#handleSubmit] ${res}`);
+    // let res = await api.connect(conn);
+    // console.log(`[#handleSubmit] ${res}`);
   }
 
   // Lifecycle: Setup global listeners when connected.
@@ -266,6 +272,7 @@ export class DatabasePopover extends LitElement {
         <fieldset class="host-port-row">
           <wa-input
             id="host-input"
+            name="host"
             placeholder="Имя хоста"
             defaultValue="localhost"
             size="small"
@@ -278,6 +285,7 @@ export class DatabasePopover extends LitElement {
           </wa-input>
           <wa-input
             id="port-input"
+            name="port"
             type="number"
             inputmode="decimal"
             without-spin-buttons
@@ -295,6 +303,7 @@ export class DatabasePopover extends LitElement {
 
         <wa-input
           id="data-base-name-input"
+          name="dbname"
           placeholder="Название базы"
           size="small"
           .value=${this.#dbname}
@@ -307,6 +316,7 @@ export class DatabasePopover extends LitElement {
 
         <wa-input
           id="user-input"
+          name="user"
           placeholder="Имя пользователя"
           size="small"
           .value=${this.#user}
@@ -319,6 +329,7 @@ export class DatabasePopover extends LitElement {
 
         <wa-input
           id="password-input"
+          name="password"
           type="password"
           placeholder="Пароль"
           password-toggle
