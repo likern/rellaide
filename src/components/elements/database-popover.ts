@@ -216,20 +216,18 @@ export class DatabasePopover extends LitElement {
 
     const formData = new FormData(e.target as HTMLFormElement);
 
-    for (const [key, value] of formData.entries()) {
-      console.log(`key: ${key}, value: ${value}`);
-    }
+    console.table([...formData.entries()]);
 
     let conn: ConnectionData = {
-      host: null,
-      port: null,
-      user: null,
-      password: null,
-      dbname: null,
-      options: null,
+      host: formData.get('host') as string,
+      port: formData.get('port') as string,
+      user: formData.get('user') as string,
+      password: formData.get('password') as string,
+      dbname: formData.get('dbname') as string,
+      options: formData.get('options') as string,
     };
 
-    // let res = await api.connect(conn);
+    let res = await api.connect(conn);
     // console.log(`[#handleSubmit] ${res}`);
   }
 

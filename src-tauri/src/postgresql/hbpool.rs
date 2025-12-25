@@ -4,9 +4,11 @@ use deadpool_postgres::{
     Config as DeadPoolConfig, Manager, ManagerConfig, RecyclingMethod, Runtime,
 };
 use futures::future::join_all;
+use serde::{Deserialize, Serialize};
 use tokio::task::JoinHandle;
 
 use std::collections::HashMap;
+use std::fmt::{self, Display};
 use std::str::FromStr;
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::Duration;
@@ -42,10 +44,17 @@ pub enum HeartBeatStatus {
 #[derive(Debug, serde::Serialize)]
 pub enum HeartBeatError {
     CheckError(String),
+    StartError(String),
     ConnectionError(String),
     InvalidPool(String),
     InvalidConnection(String),
     InternalError(String),
+}
+
+impl fmt::Display for HeartBeatError {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        write!(f, "{}", self)
+    }
 }
 
 impl From<DeadpoolPoolError> for HeartBeatError {
@@ -188,6 +197,26 @@ impl HeartBeat {
     }
 }
 
+#[derive(Debug, Serialize, Deserialize, Clone, specta::Type)]
+pub enum HeartBeatPoolStatus {
+    Initialized,
+    Started,
+    Paused,
+    Stopped,
+}
+
+#[derive(Debug, serde::Serialize)]
+pub enum HeartBeatPoolError {
+    NewError(String),
+    StartError(String),
+}
+
+impl fmt::Display for HeartBeatPoolError {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        write!(f, "{}", self)
+    }
+}
+
 pub struct HeartBeatPool {
     pool: tokio::sync::RwLock<HashMap<ClusterID, HeartBeat>>,
     duration: Duration,
@@ -242,7 +271,7 @@ impl HeartBeatPool {
         }
     }
 
-    pub async fn start(self: Arc<Self>) -> Option<()> {
+    pub async fn start(self: Arc<Self>) -> Result<HeartBeatPoolStatus, HeartBeatPoolError> {
         let self_clone = self.clone();
 
         let task_handle = tokio::spawn(async move {
@@ -289,7 +318,7 @@ impl HeartBeatPool {
             .unwrap();
 
         *mutex_guard = Some(task_handle);
-        Some(())
+        Ok(HeartBeatPoolStatus::Started)
     }
 
     pub async fn stop(self: Arc<Self>) {
