@@ -16,6 +16,7 @@ import '@awesome.me/webawesome/dist/components/split-panel/split-panel.js';
 import '@awesome.me/webawesome/dist/components/popover/popover.js';
 import '@awesome.me/webawesome/dist/components/textarea/textarea.js';
 import '@awesome.me/webawesome/dist/components/input/input.js';
+import '@awesome.me/webawesome/dist/components/dialog/dialog.js';
 
 import './rella-grid';
 import '@rella/ui';
@@ -150,6 +151,10 @@ export class RellaPageMain extends LitElement {
       visible: this.showDock,
     };
     return html`
+      <wa-dialog open label="Настройки соединения" class="dialog-deny-close" style="--width: max-content;">
+        <wa-button slot="footer" variant="brand" data-dialog="close">Only this button will close it</wa-button>
+         <database-popover></database-popover>
+      </wa-dialog>
       <div class="grid-container">
         <div class="header-container">
           <wa-popover>
@@ -195,7 +200,7 @@ export class RellaPageMain extends LitElement {
                   <!--style="font-size: 24px; --primary-color: green; --secondary-color: gold; --secondary-opacity: 1.0;"-->
                 ></wa-icon>
               </wa-button>
-              <database-popover></database-popover>
+              <!--<database-popover></database-popover>-->
               <!--<wa-button id="button-italic"
                 ><wa-icon
                   name="italic"
