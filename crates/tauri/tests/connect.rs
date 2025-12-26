@@ -1,9 +1,10 @@
 use std::time::Duration;
 
-use app_lib::{
+use rella::{
     db::{DBError, DatabaseAPI},
     postgresql::{ConnectionData, CreatePoolError, HeartBeat, HeartBeatPool, PostgreSQL},
 };
+
 use tokio_postgres::error::DbError;
 use tracing::{debug, error, info};
 

@@ -49,7 +49,7 @@ impl From<HeartBeatPoolError> for DBError {
     }
 }
 
-#[taurpc::procedures(export_to = "../src/api/api.ts")]
+#[taurpc::procedures(export_to = "../../src/api/api.ts")]
 pub trait DatabaseAPI {
     async fn connect(conn: ConnectionData) -> Result<DBSuccess, DBError>;
 }

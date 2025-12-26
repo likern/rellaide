@@ -7,7 +7,7 @@ edition = "2024"
 rust-version = "1.91.1"
 
 [lib]
-name = "app_lib"
+name = "rella_shared_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [dependencies]

@@ -181,6 +181,7 @@ dependencies = [
  "postgres-types",
  "serde",
  "serde_json",
+ "shared",
  "specta",
  "specta-typescript",
  "tauri",

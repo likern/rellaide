@@ -8,50 +8,48 @@ repository = ""
 edition = "2021"
 rust-version = "1.77.2"
 
-# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
-#
-
 [lib]
-name = "app_lib"
+name = "rella"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
 tauri-build = { version = "2.5.1", features = [] }
 
 [dependencies]
+tokio.workspace = true
+tokio-stream.workspace = true
+tokio-postgres.workspace = true
+tokio-util.workspace = true
+postgres-types.workspace = true
+deadpool-postgres.workspace = true
+dotenvy.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+duckdb.workspace = true
+whoami.workspace = true
+futures.workspace = true
+
+shared = { path = "../shared" }
 pgls_lsp = { git = "https://github.com/supabase-community/postgres-language-server.git", package = "pgls_lsp", tag = "0.17.2" }
 pgls_analyser = { git = "https://github.com/supabase-community/postgres-language-server.git", package = "pgls_analyser", tag = "0.17.2" }
 pgls_schema_cache = { git = "https://github.com/supabase-community/postgres-language-server.git", package = "pgls_schema_cache", tag = "0.17.2" }
 pgls_query = { git = "https://github.com/supabase-community/postgres-language-server.git", package = "pgls_query", tag = "0.17.2" }
 
-serde_json = "1.0"
-serde = { version = "1.0", features = ["derive"] }
 tauri = { version = "2.9.2", features = ["wry"] }
 tauri-plugin-opener = "2"
 tauri-plugin-log = "2"
-tokio = { version = "1.48.0", features = ["rt-multi-thread", "macros", "time", "test-util", "full"] }
-tokio-stream = { version = "0.1.17", features = ["sync", "signal", "time", "net", "io-util", "fs", "io-util", "full"] }
-tokio-postgres = { version = "0.7.13", features = ["with-serde_json-1"] }
-postgres-types = "0.2.9"
-deadpool-postgres = { version = "0.14.1", features = ["rt_tokio_1"] }
-dotenvy = "0.15"
-specta-typescript = "0.0.9"
-
 taurpc = "0.5.2"
 specta = { version = "=2.0.0-rc.22", features = ["derive", "serde_json"] }
-tracing = "0.1.41"
-tracing-subscriber = { version = "0.3.20", features = ["env-filter", "json", "fmt"] }
-duckdb = { version = "=1.4.2", features = ["bundled", "modern-full"] }
+specta-typescript = "0.0.9"
 
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
 biome_rowan = { version = "=0.5.7" }
 biome_parser = { version = "=0.5.7" }
 biome_unicode_table = { version = "=0.5.7" }
 lsp-types = "0.97.0"
 tower-lsp = "0.20.0"
 tower-lsp-server = "0.21.1"
-whoami = "1.6.1"
-futures = "0.3.31"
-tokio-util = { version = "0.7.17", features = ["full", "tracing"] }
 
 [dev-dependencies]
 ctor = "0.6.1"
