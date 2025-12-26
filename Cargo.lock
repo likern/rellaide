@@ -7673,6 +7673,20 @@ dependencies = [
 [[package]]
 name = "shared"
 version = "0.1.0"
+dependencies = [
+ "deadpool-postgres",
+ "dotenvy",
+ "duckdb",
+ "futures",
+ "postgres-types",
+ "tokio",
+ "tokio-postgres",
+ "tokio-stream",
+ "tokio-util",
+ "tracing",
+ "tracing-subscriber",
+ "whoami",
+]
 
 [[package]]
 name = "shlex"
