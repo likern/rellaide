@@ -1,0 +1,17 @@
+[package]
+name = "myxdp-ebpf"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+myxdp-common = { path = "../myxdp-common" }
+
+aya-ebpf = { workspace = true }
+aya-log-ebpf = { workspace = true }
+
+[build-dependencies]
+which = { workspace = true }
+
+[[bin]]
+name = "myxdp"
+path = "src/main.rs"
