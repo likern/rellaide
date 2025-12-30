@@ -17,6 +17,7 @@ import '@awesome.me/webawesome/dist/components/popover/popover.js';
 import '@awesome.me/webawesome/dist/components/textarea/textarea.js';
 import '@awesome.me/webawesome/dist/components/input/input.js';
 import '@awesome.me/webawesome/dist/components/dialog/dialog.js';
+import '@awesome.me/webawesome/dist/components/switch/switch.js';
 
 import './rella-grid';
 import '@rella/ui';
@@ -153,7 +154,8 @@ export class RellaPageMain extends LitElement {
     return html`
       <wa-dialog open label="Настройки соединения" class="dialog-deny-close" style="--width: max-content;">
         <wa-button slot="footer" variant="brand" data-dialog="close">Only this button will close it</wa-button>
-         <database-popover></database-popover>
+         <!--<database-popover></database-popover>-->
+         <enhanced-switch></enhanced-switch>
       </wa-dialog>
       <div class="grid-container">
         <div class="header-container">

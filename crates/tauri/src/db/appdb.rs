@@ -111,6 +111,18 @@ impl AppDatabase {
           INSERT INTO installation VALUES (DEFAULT, DEFAULT);
           INSERT INTO session VALUES (DEFAULT, DEFAULT);
           INSERT INTO client VALUES (DEFAULT, DEFAULT);
+
+          CREATE TABLE IF NOT EXISTS connection_history (
+            cluster_id INT8 NOT NULL,
+            host TEXT NOT NULL,
+            port UINT8 NOT NULL,
+            dbname TEXT NOT NULL,
+            connected_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
+            is_default BOOLEAN NOT NULL DEFAULT FALSE,
+            user TEXT NOT NULL,
+            password TEXT NOT NULL,
+            options TEXT
+          );
           COMMIT;
         "#,
         );

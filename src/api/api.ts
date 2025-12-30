@@ -8,8 +8,12 @@ export type ConnectionData = { host: string | null; port: string | null; dbname:
 
 export type DBError = { message: string; details: string | null }
 
+export type DBSuccess = { state: HeartBeatPoolStatus }
+
+export type HeartBeatPoolStatus = "Initialized" | "Started" | "Paused" | "Stopped"
+
 const ARGS_MAP = { '':'{"connect":["conn"]}' }
-export type Router = { "": {connect: (conn: ConnectionData) => Promise<null>} };
+export type Router = { "": {connect: (conn: ConnectionData) => Promise<DBSuccess>} };
 
 
 export const createTauRPCProxy = () => createProxy<Router>(ARGS_MAP)

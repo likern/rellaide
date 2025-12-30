@@ -7,6 +7,8 @@ import '@awesome.me/webawesome/dist/components/icon/icon.js';
 import '@awesome.me/webawesome/dist/components/popover/popover.js';
 import '@awesome.me/webawesome/dist/components/input/input.js';
 import '@awesome.me/webawesome/dist/components/textarea/textarea.js';
+import '@awesome.me/webawesome/dist/components/switch/switch.js';
+import '@awesome.me/webawesome/dist/components/callout/callout.js';
 
 import {borderBoxReset} from '@rella/css';
 
@@ -355,6 +357,48 @@ export class DatabasePopover extends LitElement {
           <wa-icon slot="end" name="play"></wa-icon>
           Подключиться
         </wa-button>
+
+        <wa-switch></wa-switch>
+        <div
+          style="align-items: center; box-sizing: border-box; background-color: #f9f9f9;"
+        >
+          <wa-switch></wa-switch>
+          <div
+            style="display: flex; align-items: center; box-sizing: border-box;"
+          >
+            <p style="flex: 1;">Автоматически подключаться при запуске</p>
+            <wa-icon
+              slot="icon"
+              name="link"
+              variant="regular"
+              style="font-size: 1.3em;"
+            ></wa-icon>
+          </div>
+
+          <!--<wa-callout variant="brand" appearance="filled-outlined">
+            <wa-icon slot="icon" name="fill-drip" variant="regular"></wa-icon>
+            Автоматически подключатсья к этой базе данных в следующий раз
+          </wa-callout>-->
+        </div>
+        <div
+          style="display: flex; align-items: center; box-sizing: border-box;"
+        >
+          <wa-switch style="flex: 1;"
+            >Автоматически подключаться при запуске</wa-switch
+          >
+          <wa-icon
+            slot="icon"
+            name="link"
+            variant="regular"
+            style="font-size: 1.3em;"
+          ></wa-icon>
+        </div>
+        <div>
+          <wa-callout variant="brand" appearance="filled-outlined">
+            <wa-icon slot="icon" name="fill-drip" variant="regular"></wa-icon>
+            Автоматически подключатсья к этой базе данных в следующий раз
+          </wa-callout>
+        </div>
       </form>
     `;
   }
