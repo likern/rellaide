@@ -23,3 +23,4 @@ tracing-subscriber.workspace = true
 duckdb.workspace = true
 whoami.workspace = true
 futures.workspace = true
+keyring = "3.6.3"

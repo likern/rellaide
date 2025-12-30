@@ -50,6 +50,7 @@ biome_unicode_table = { version = "=0.5.7" }
 lsp-types = "0.97.0"
 tower-lsp = "0.20.0"
 tower-lsp-server = "0.21.1"
+keyring = "3.6.3"
 
 [dev-dependencies]
 ctor = "0.6.1"
