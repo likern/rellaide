@@ -8,6 +8,7 @@ use crate::{
 #[resolvers]
 impl DatabaseAPI for PostgreSQL {
     async fn connect(self, conn: ConnectionData) -> Result<DBSuccess, DBError> {
+      let has_password = conn.pa
         let hbpool_conn = conn.clone();
         let dbpool = DatabasePool::from(conn).await.map_err(DBError::from)?;
         let key: Key = (dbpool.cluster_id, dbpool.dbname.clone());

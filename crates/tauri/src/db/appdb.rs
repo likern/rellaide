@@ -97,32 +97,31 @@ impl AppDatabase {
             sub subscription NOT NULL DEFAULT 'free'
           );
 
-          CREATE TABLE IF NOT EXISTS connection (
-            cluster_id INT8 NOT NULL,
-            active BOOLEAN NOT NULL DEFAULT FALSE,
-            host TEXT NOT NULL,
-            port UINT8 NOT NULL,
-            dbname TEXT NOT NULL,
-            user TEXT NOT NULL,
-            password TEXT NOT NULL,
-            options TEXT
-          );
-
           INSERT INTO installation VALUES (DEFAULT, DEFAULT);
           INSERT INTO session VALUES (DEFAULT, DEFAULT);
           INSERT INTO client VALUES (DEFAULT, DEFAULT);
 
-          CREATE TABLE IF NOT EXISTS connection_history (
+          CREATE TYPE IF NOT EXISTS CONNECTION AS STRUCT (
+            id UUID PRIMARY KEY DEFAULT uuidv7(),
             cluster_id INT8 NOT NULL,
             host TEXT NOT NULL,
             port UINT8 NOT NULL,
             dbname TEXT NOT NULL,
-            connected_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
-            is_default BOOLEAN NOT NULL DEFAULT FALSE,
             user TEXT NOT NULL,
-            password TEXT NOT NULL,
-            options TEXT
+            options TEXT,
+            has_password BOOLEAN NOT NULL DEFAULT FALSE
           );
+
+          CREATE TABLE IF NOT EXISTS conn_state (
+            conn CONNECTION,
+            active BOOLEAN NOT NULL DEFAULT FALSE
+          );
+
+          CREATE TABLE IF NOT EXISTS conn_history (
+            conn CONNECTION,
+            auto_connect BOOLEAN NOT NULL DEFAULT FALSE
+          );
+
           COMMIT;
         "#,
         );

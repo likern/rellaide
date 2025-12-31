@@ -1,9 +1,10 @@
 import {LitElement, html, css, unsafeCSS} from 'lit';
-import {customElement, property, state} from 'lit/decorators.js';
+import {customElement, state} from 'lit/decorators.js';
 import type {PropertyValues, TemplateResult} from 'lit';
 
 import '@awesome.me/webawesome/dist/components/icon/icon.js';
 import '@awesome.me/webawesome/dist/components/switch/switch.js';
+import '@awesome.me/webawesome/dist/components/tooltip/tooltip.js';
 
 // @ts-ignore
 import nativeCSS from '@awesome.me/webawesome/dist/styles/native.css?inline';
@@ -15,102 +16,116 @@ class EnhancedSwitch extends LitElement {
       ${unsafeCSS(nativeCSS)},
     `,
     css`
-      :host {
-        display: block; /* Для контейнера */
-        --wa-switch-width: 48px; /* Кастом размер */
-        --wa-switch-height: 24px;
-        --wa-switch-thumb-size: 20px;
-        --on-color: #4caf50; /* Зеленый для on */
-        --off-color: #757575; /* Серый для off */
-        --transition-time: 0.15s ease; /* Smooth без нагрузки */
-        font-family:
-          'Roboto', sans-serif; /* Современный font для аккуратности */
+      tr[selected] {
+        /*background-color: var(--wa-color-primary, #ffb700);*/
+        background-color: var(--wa-color-brand-fill-normal);
       }
 
-      .switch-row {
-        display: flex;
-        align-items: center; /* Вертикальное центрирование: текст не "вылезает" */
-        gap: 12px; /* Пространство между элементами */
-        padding: 8px 16px; /* Опрятные отступы */
-        border-radius: 8px; /* Мягкие углы для красоты */
-        background: var(--wa-surface-bg, #f9f9f9); /* Темы light/dark */
-        contain: content; /* Изоляция reflow для perf */
-        line-height: 1.3; /* Fix для заглавных букв в кириллице */
-      }
-
-      wa-switch {
-        flex-shrink: 0; /* Switch не сжимается */
-      }
-
-      .label-text {
-        flex: 1; /* Занимает пространство */
-        font-size: 14px;
-        color: var(--wa-text-color);
-      }
-
-      .icon {
-        font-size: 18px; /* Размер иконки */
-        color: var(--off-color);
-        transition: color var(--transition-time);
-      }
-
-      /* Динамика цвета иконки */
-      :host([checked]) .icon {
-        color: var(--on-color);
-      }
-
-      /* Стилизация switch через parts */
-      wa-switch::part(control) {
-        background: var(--off-color);
-        transition: background var(--transition-time);
-      }
-      wa-switch::part(thumb) {
-        background: #fff;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); /* Тень для глубины */
-      }
-      :host([checked]) wa-switch::part(control) {
-        background: var(--on-color);
-      }
-      .hint {
-        font-size: 12px;
-        color: var(--wa-hint-color, #757575);
-        margin-top: 4px; /* Multi-line support */
-      }
-      .icon-cell {
-        display: flex;
-        align-items: center; /* вертикальное центрирование */
-        justify-content: center; /* горизонтальное центрирование */
-        height: 100%;
-        text-align: center; /* fallback для старых браузеров */
+      wa-button[aria-pressed='true'] > wa-icon[family='duotone'] {
+        /*--primary-color: var(--on-primary);
+        --secondary-color: var(--on-secondary);
+        --secondary-opacity: 0.35;*/
+        --primary-color: var(--wa-color-brand-on-quiet);
       }
     `,
   ];
 
-  @property({type: Boolean, reflect: true}) accessor checked = false; // Reflect для aria-checked и стилей
-  @property({type: String}) accessor label =
-    'Автоматически подключаться при запуске';
-  @property({type: String}) accessor hintText =
-    'Это подключит базу данных сразу после старта приложения (рекомендуется для продакшена).';
+  @state()
+  accessor connection_id: string | null = null;
 
   @state()
-  accessor selectedId: string | null = null;
+  accessor conn_at_launch_id: string | null = null;
 
   private connections = [
     {id: '1', name: '192.168.1.1', target: 'example.com', status: 'Активно'},
-    {id: '2', name: '192.168.2.2', target: 'test.com', status: 'Активно'},
+    {id: '2', name: '192.168.1.2', target: 'demo.net', status: 'Активно'},
+    {id: '3', name: '192.168.1.3', target: 'sample.org', status: 'Неактивно'},
+    {id: '4', name: '192.168.2.1', target: 'test.io', status: 'Активно'},
+    {
+      id: '5',
+      name: '192.168.2.2',
+      target: 'api.example.com',
+      status: 'Активно',
+    },
+    {id: '6', name: '192.168.2.3', target: 'secure.site', status: 'Ошибка'},
+    {id: '7', name: '192.168.3.1', target: 'web.dev', status: 'Активно'},
+    {id: '8', name: '192.168.3.2', target: 'portal.com', status: 'Активно'},
+    {id: '9', name: '192.168.3.3', target: 'data.net', status: 'Активно'},
+    {id: '10', name: '192.168.4.1', target: 'cloud.org', status: 'Неактивно'},
+    {id: '11', name: '192.168.4.2', target: 'app.io', status: 'Активно'},
+    {id: '12', name: '192.168.4.3', target: 'service.com', status: 'Активно'},
+    {id: '13', name: '192.168.5.1', target: 'network.dev', status: 'Активно'},
+    {id: '14', name: '192.168.5.2', target: 'host.net', status: 'Ошибка'},
+    {id: '15', name: '192.168.5.3', target: 'domain.org', status: 'Активно'},
+    {id: '16', name: '192.168.6.1', target: 'link.io', status: 'Активно'},
+    {id: '17', name: '192.168.6.2', target: 'site.com', status: 'Активно'},
+    {id: '18', name: '192.168.6.3', target: 'proxy.dev', status: 'Неактивно'},
+    {id: '19', name: '192.168.7.1', target: 'router.net', status: 'Активно'},
+    {id: '20', name: '192.168.7.2', target: 'gateway.org', status: 'Активно'},
   ];
 
-  private toggleFavorite(id: string) {
-    console.log('toggleFavorite', id);
-    console.log('selectedId before', this.selectedId);
-    this.selectedId = this.selectedId === id ? null : id;
-    console.log('selectedId after', this.selectedId);
-    // Здесь можно отправить запрос на сервер, сохранить в localStorage и т.д.
+  #handleClick(event: MouseEvent) {
+    const element = event.target as HTMLElement;
+    const td = element.closest('td');
+    const tr = td.closest('tr');
+
+    if (!tr) {
+      console.error(`Element of type ${tr.tagName} not found in table`);
+      return;
+    }
+
+    const has_id = tr.hasAttribute('id');
+    if (!has_id) {
+      console.error(
+        `Element of type ${tr.tagName} has no required associated id attribute`
+      );
+      return;
+    }
+
+    const child_elem = td.dataset.childElement;
+    if (child_elem === 'button') {
+      if (this.conn_at_launch_id === tr.id) {
+        this.conn_at_launch_id = null;
+      } else {
+        this.conn_at_launch_id = tr.id;
+      }
+      return;
+    } else if (tr) {
+      const id = tr.id;
+      console.log(`${id} === ${this.selected_row_id}`);
+      if (this.selected_row_id === id) {
+        tr.removeAttribute('selected');
+        this.selected_row_id = null;
+        this.dispatchEvent(
+          new CustomEvent('row-deselected', {
+            bubbles: true,
+            composed: true,
+          })
+        );
+      } else {
+        this.shadowRoot
+          .querySelectorAll('tr[selected]')
+          .forEach((el) => el.removeAttribute('selected'));
+        tr.setAttribute('selected', '');
+        this.selected_row_id = tr.id;
+        this.dispatchEvent(
+          new CustomEvent('row-selected', {
+            bubbles: true,
+            composed: true,
+          })
+        );
+      }
+      return;
+    }
   }
+
+  // protected shouldUpdate(changedProperties: PropertyValues): boolean {
+  //   return changedProperties.has('connections');
+  // }
 
   render() {
     return html`
-      <table class="wa-zebra-rows wa-hover-rows">
+      <table class="wa-zebra-rows wa-hover-rows" @click=${this.#handleClick}>
         <caption>
           Заголовок таблицы
         </caption>
@@ -148,28 +163,34 @@ class EnhancedSwitch extends LitElement {
           </tr>
         </tbody>-->
         <tbody>
-          ${this.connections.map(
-            (conn) => html`
-              <tr>
+          ${this.connections.map((conn) => {
+            const btn_pressed = this.conn_at_launch_id === conn.id;
+            return html`
+              <tr id=${conn.id}>
                 <td>${conn.id}</td>
                 <td>${conn.name}</td>
                 <td>${conn.target}</td>
                 <td>${conn.status}</td>
-                <td
-                  class="star-cell ${this.selectedId === conn.id
-                    ? 'selected'
-                    : ''}"
-                  @click=${() => this.toggleFavorite(conn.id)}
-                  role="button"
-                  tabindex="0"
-                  aria-pressed=${this.selectedId === conn.id ? 'true' : 'false'}
-                  aria-label="Добавить/убрать из избранного"
-                >
-                  <wa-icon name="star" variant="solid"></wa-icon>
+                <td data-child-element="button">
+                  <!--<wa-icon name="star" variant="solid"></wa-icon>-->
+                  <!--<wa-icon name="star" variant="solid"></wa-icon>-->
+                  <wa-button
+                    size="small"
+                    appearance="plain"
+                    variant="neutral"
+                    aria-label="Connect by default"
+                    aria-pressed=${btn_pressed}
+                  >
+                    <wa-icon
+                      name=${btn_pressed ? 'link' : 'link-slash'}
+                      family="duotone"
+                      variant="regular"
+                    ></wa-icon>
+                  </wa-button>
                 </td>
               </tr>
-            `
-          )}
+            `;
+          })}
         </tbody>
       </table>
     `;
