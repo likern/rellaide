@@ -1,0 +1,24 @@
+{
+  "name": "@rellabs/site-web",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@rellabs/ui": "workspace:*",
+    "@rellabs/frontend-core": "workspace:*",
+    "@rellabs/platform-http": "workspace:*",
+    "lit": "catalog:",
+    "@awesome.me/webawesome": "catalog:",
+    "@awesome.me/webawesome-pro": "catalog:"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "@rsbuild/core": "catalog:",
+    "@rsbuild/plugin-source-build": "catalog:"
+  },
+  "scripts": {
+    "dev": "rsbuild dev",
+    "build": "rsbuild build",
+    "preview": "rsbuild preview",
+    "typecheck": "tsc --noEmit"
+  }
+}

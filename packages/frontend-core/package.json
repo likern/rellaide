@@ -1,0 +1,15 @@
+{
+  "name": "@rellabs/frontend-core",
+  "private": true,
+  "type": "module",
+  "source": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "devDependencies": {
+    "typescript": "catalog:"
+  }
+}

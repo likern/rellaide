@@ -1,0 +1,23 @@
+{
+  "name": "@rellabs/ui",
+  "private": true,
+  "type": "module",
+  "source": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "dependencies": {
+    "@rellabs/ui": "workspace:*",
+    "@rellabs/frontend-core": "workspace:*",
+    "@rellabs/platform-http": "workspace:*",
+    "lit": "catalog:",
+    "@awesome.me/webawesome": "catalog:",
+    "@awesome.me/webawesome-pro": "catalog:"
+  },
+  "devDependencies": {
+    "typescript": "catalog:"
+  }
+}

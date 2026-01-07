@@ -1,0 +1,23 @@
+{
+  "name": "@rellabs/desktop",
+  "private": true,
+  "scripts": {
+    "dev": "rsbuild dev",
+    "build": "rsbuild build",
+    "preview": "rsbuild preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@rellabs/ui": "workspace:*",
+    "@rellabs/frontend-core": "workspace:*",
+    "@rellabs/platform-http": "workspace:*",
+    "lit": "catalog:",
+    "@awesome.me/webawesome": "3.4.0",
+    "@awesome.me/webawesome-pro": "3.4.0"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "@rsbuild/core": "catalog:",
+    "@rsbuild/plugin-source-build": "catalog:"
+  }
+}
