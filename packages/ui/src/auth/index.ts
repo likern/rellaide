@@ -1,2 +1,3 @@
 export * from './login';
-export * from './testlogin';
+export * from './register';
+export * from './verify-email-pending';

@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [pluginSourceBuild()],
   source: {
     entry: {
-      index: './src/main.ts',
+      index: './src/register-main.ts',
     },
   },
   server: {
