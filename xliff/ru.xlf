@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+<file
+    target-language="ru"
+    source-language="en"
+    original="lit-localize-inputs"
+    datatype="plaintext"
+  >
+<body>
+<trans-unit id="sf6e1665c7022a1f8">
+  <source>Password</source>
+  <target>Пароль</target>
+</trans-unit>
+<trans-unit id="sd1f44f1a8bc20e67">
+  <source>Email</source>
+  <target>Электронная почта</target>
+</trans-unit>
+<trans-unit id="s5515a136187c74c0">
+  <source>Confirm password</source>
+  <target>Подтвердите пароль</target>
+</trans-unit>
+<trans-unit id="s53e1e119e17098dd">
+  <source>Create your account with email and password.</source>
+  <target>Создайте аккаунт, указав электронную почту и пароль.</target>
+</trans-unit>
+<trans-unit id="secadc251aefc01ed">
+  <source>We’ll ask you to confirm your email after registration.</source>
+  <target
+        >После регистрации мы попросим вас подтвердить адрес электронной почты.</target>
+</trans-unit>
+<trans-unit id="see258c6bbd5661d7">
+  <source
+        >Use a long password. Avoid common or previously leaked passwords.</source>
+  <target
+        >Используйте длинный пароль. Избегайте распространённых паролей и паролей, которые уже попадали в утечки.</target>
+</trans-unit>
+<trans-unit id="sb4fe6581955bd141">
+  <source>Creating account...</source>
+  <target>Создание аккаунта...</target>
+</trans-unit>
+<trans-unit id="s0c97387dc725a9e2">
+  <source>Create account</source>
+  <target>Создать аккаунт</target>
+</trans-unit>
+<trans-unit id="s8d14ef7c73fea4bf">
+  <source>Or continue with:</source>
+  <target>Или продолжить с помощью:</target>
+</trans-unit>
+<trans-unit id="s205b3e04ad286caa">
+  <source>Already have an account?</source>
+  <target>Уже есть аккаунт?</target>
+</trans-unit>
+<trans-unit id="s5e27738a2e8eb763">
+  <source>Sign in</source>
+  <target>Войти</target>
+</trans-unit>
+</body>
+</file>
+</xliff>

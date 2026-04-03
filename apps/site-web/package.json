@@ -4,6 +4,7 @@
   "type": "module",
   "dependencies": {
     "@rellabs/ui": "workspace:*",
+    "@rellabs/i18n": "workspace:*",
     "@rellabs/frontend-core": "workspace:*",
     "@rellabs/platform-http": "workspace:*",
     "lit": "catalog:",

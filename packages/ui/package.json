@@ -10,10 +10,9 @@
     }
   },
   "dependencies": {
-    "@rellabs/ui": "workspace:*",
-    "@rellabs/frontend-core": "workspace:*",
-    "@rellabs/platform-http": "workspace:*",
+    "@rellabs/i18n": "workspace:*",
     "lit": "catalog:",
+    "@lit/localize": "catalog:",
     "@awesome.me/webawesome": "catalog:",
     "@awesome.me/webawesome-pro": "catalog:"
   },

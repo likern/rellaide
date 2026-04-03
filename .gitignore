@@ -1,5 +1,6 @@
 node_modules/
-/dist/
+dist/
+packages/i18n/src/generated/
 /.zed/
 /target/
 /gen/schemas/

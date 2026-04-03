@@ -2,6 +2,8 @@ import {LitElement, html, css, unsafeCSS} from 'lit';
 import {customElement, property} from 'lit/decorators.js';
 import type {TemplateResult} from 'lit';
 
+import {LocalizedElement, msg, str} from '@rellabs/i18n';
+
 import '@awesome.me/webawesome/dist/components/button/button.js';
 import '@awesome.me/webawesome/dist/components/card/card.js';
 import '@awesome.me/webawesome/dist/components/divider/divider.js';
@@ -22,7 +24,7 @@ export interface RellaProviderAuthDetail {
 }
 
 @customElement('rella-register')
-export class RellaRegister extends LitElement {
+export class RellaRegister extends LocalizedElement {
   @property({type: Boolean})
   private accessor pending = false;
 
@@ -115,15 +117,25 @@ export class RellaRegister extends LitElement {
     );
   }
 
+  private get localize() {
+    return {
+      password: msg('Password'),
+      email: msg('Email'),
+      confirm: msg('Confirm password'),
+    };
+  }
+
   render(): TemplateResult {
+    let l = this.localize;
+
     return html`
       <wa-card class="card">
         <form class="wa-stack" @submit=${this.onSubmit}>
-          <h2 class="wa-heading-l">Create account</h2>
+          <h2 class="wa-heading-l">${msg('Create account')}</h2>
 
           <p class="hint">
-            Create your account with email and password. We’ll ask you to
-            confirm your email after registration.
+            ${msg('Create your account with email and password.')}
+            ${msg('We’ll ask you to confirm your email after registration.')}
           </p>
 
           ${this.error
@@ -132,7 +144,7 @@ export class RellaRegister extends LitElement {
 
           <wa-input
             name="email"
-            label="Email"
+            label=${l.email}
             type="email"
             autocomplete="email"
             required
@@ -141,7 +153,7 @@ export class RellaRegister extends LitElement {
 
           <wa-input
             name="password"
-            label="Password"
+            label=${l.password}
             type="password"
             autocomplete="new-password"
             password-toggle
@@ -152,7 +164,7 @@ export class RellaRegister extends LitElement {
 
           <wa-input
             name="confirmPassword"
-            label="Confirm password"
+            label=${l.confirm}
             type="password"
             autocomplete="new-password"
             password-toggle
@@ -162,7 +174,9 @@ export class RellaRegister extends LitElement {
           ></wa-input>
 
           <p class="hint">
-            Use a long password. Avoid common or previously leaked passwords.
+            ${msg(
+              'Use a long password. Avoid common or previously leaked passwords.'
+            )}
           </p>
 
           <wa-button
@@ -170,12 +184,12 @@ export class RellaRegister extends LitElement {
             appearance="filled"
             ?disabled=${this.pending}
           >
-            ${this.pending ? 'Creating account...' : 'Create account'}
+            ${this.pending ? msg('Creating account...') : msg('Create account')}
           </wa-button>
 
           <wa-divider></wa-divider>
 
-          <p>Or continue with:</p>
+          <p>${msg('Or continue with:')}</p>
 
           <div class="wa-grid" style="--min-column-size: 12ch;">
             <wa-button
@@ -205,8 +219,8 @@ export class RellaRegister extends LitElement {
           </div>
 
           <p>
-            Already have an account?
-            <a href="/login" @click=${this.emitShowLogin}>Sign in</a>
+            ${msg('Already have an account?')}
+            <a href="/login" @click=${this.emitShowLogin}>${msg('Sign in')}</a>
           </p>
         </form>
       </wa-card>

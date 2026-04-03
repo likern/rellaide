@@ -12,3 +12,6 @@ catalog:
   'eslint': '10.1.0'
   '@awesome.me/webawesome': '3.4.0'
   '@awesome.me/webawesome-pro': '3.4.0'
+  '@lit/localize': '0.12.2'
+  '@lit/localize-tools': '0.8.1'
+  'rimraf': '6.1.3'

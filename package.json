@@ -19,13 +19,16 @@
     "lint": "biome check . && eslint .",
     "test:e2e": "playwright test",
     "check:rust": "cargo check --workspace",
-    "test:rust": "cargo test --workspace"
+    "test:rust": "cargo test --workspace",
+    "i18n:extract": "lit-localize extract",
+    "i18n:build": "lit-localize build"
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",
     "@playwright/test": "catalog:",
     "@types/node": "catalog:",
     "eslint": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "@lit/localize-tools": "catalog:"
   }
 }

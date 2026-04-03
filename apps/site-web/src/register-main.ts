@@ -1,3 +1,4 @@
+import './bootstrap';
 import '@awesome.me/webawesome/dist/styles/webawesome.css';
 import '@rellabs/ui';
 

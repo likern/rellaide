@@ -1,0 +1,32 @@
+{
+  "name": "@rellabs/i18n",
+  "private": true,
+  "type": "module",
+  "source": "./src/index.ts",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "dependencies": {
+    "lit": "catalog:",
+    "@lit/localize": "catalog:",
+    "@awesome.me/webawesome": "catalog:"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "rimraf": "catalog:"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "clean": "rimraf dist",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.build.json --noEmit"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "target": "es2023",
+  },
+  "include": [
+    "apps/site-web/src/**/*.ts",
+    "apps/desktop/src/**/*.ts",
+    "packages/ui/src/**/*.ts",
+    "packages/i18n/src/**/*.ts",
+  ],
+}

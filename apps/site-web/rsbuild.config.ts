@@ -9,6 +9,9 @@ export default defineConfig({
       index: './src/register-main.ts',
     },
   },
+  html: {
+    template: './public/index.html',
+  },
   server: {
     port: 3000,
     proxy: {
