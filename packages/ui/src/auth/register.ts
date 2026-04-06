@@ -1,4 +1,4 @@
-import {LitElement, html, css, unsafeCSS} from 'lit';
+import {LitElement, html, css, unsafeCSS, nothing} from 'lit';
 import {customElement, property} from 'lit/decorators.js';
 import type {TemplateResult} from 'lit';
 
@@ -33,6 +33,9 @@ export class RellaRegister extends LocalizedElement {
 
   @property({type: Number, attribute: 'password-min-length'})
   private accessor passwordMinLength = 15;
+
+  @property({type: Boolean, attribute: 'providers-enabled'})
+  private accessor providersEnabled = false;
 
   static styles = [
     css`
@@ -125,6 +128,43 @@ export class RellaRegister extends LocalizedElement {
     };
   }
 
+  renderProviders(): TemplateResult | typeof nothing {
+    let providers = html`
+      <wa-divider></wa-divider>
+
+      <p>${msg('Or continue with:')}</p>
+
+      <div class="wa-grid" style="--min-column-size: 12ch;">
+        <wa-button
+          appearance="outlined"
+          type="button"
+          @click=${() => this.emitProvider('vk')}
+        >
+          <wa-icon slot="start" name="vk" family="brands"></wa-icon>
+          VK ID
+        </wa-button>
+
+        <wa-button
+          appearance="outlined"
+          type="button"
+          @click=${() => this.emitProvider('yandex')}
+        >
+          Yandex ID
+        </wa-button>
+
+        <wa-button
+          appearance="outlined"
+          type="button"
+          @click=${() => this.emitProvider('mail')}
+        >
+          Mail ID
+        </wa-button>
+      </div>
+    `;
+
+    return this.providersEnabled ? providers : nothing;
+  }
+
   render(): TemplateResult {
     let l = this.localize;
 
@@ -187,36 +227,7 @@ export class RellaRegister extends LocalizedElement {
             ${this.pending ? msg('Creating account...') : msg('Create account')}
           </wa-button>
 
-          <wa-divider></wa-divider>
-
-          <p>${msg('Or continue with:')}</p>
-
-          <div class="wa-grid" style="--min-column-size: 12ch;">
-            <wa-button
-              appearance="outlined"
-              type="button"
-              @click=${() => this.emitProvider('vk')}
-            >
-              <wa-icon slot="start" name="vk" family="brands"></wa-icon>
-              VK ID
-            </wa-button>
-
-            <wa-button
-              appearance="outlined"
-              type="button"
-              @click=${() => this.emitProvider('yandex')}
-            >
-              Yandex ID
-            </wa-button>
-
-            <wa-button
-              appearance="outlined"
-              type="button"
-              @click=${() => this.emitProvider('mail')}
-            >
-              Mail ID
-            </wa-button>
-          </div>
+          ${this.renderProviders()}
 
           <p>
             ${msg('Already have an account?')}
