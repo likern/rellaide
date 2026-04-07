@@ -1,0 +1,17 @@
+[Unit]
+Description=Rellabs PostgreSQL
+
+[Container]
+Image=localhost/rellabs-postgres:latest
+ContainerName=rellabs-postgres
+PublishPort=5432:5432
+Volume=rellabs-postgres-data:/var/lib/postgresql/data
+Environment=POSTGRES_USER=postgres
+Environment=POSTGRES_PASSWORD=change-me
+Environment=POSTGRES_DB=rellabs
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
