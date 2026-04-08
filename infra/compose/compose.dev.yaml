@@ -11,15 +11,15 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: rellabs
     ports:
-      - '127.0.0.1:5432:5432'
+      - "127.0.0.1:5432:5432"
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U postgres -d rellabs']
+      test: ["CMD-SHELL", "pg_isready -U postgres -d rellabs"]
       interval: 2s
       timeout: 3s
       retries: 30
       start_period: 5s
     volumes:
-      - rellabs-pg-data:/var/lib/postgresql/data
+      - rellabs-pg-data-dev:/var/lib/postgresql/data
 
 volumes:
-  rellabs-pg-data: {}
+  rellabs-pg-data-dev: {}

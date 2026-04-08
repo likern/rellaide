@@ -1,4 +1,2 @@
--- intentionally almost empty on first milestone
-
--- Example for later:
--- CREATE EXTENSION IF NOT EXISTS citext;
+-- intentionally minimal bootstrap for the first auth milestone
+-- add CREATE EXTENSION IF NOT EXISTS ... statements here only for truly required extensions

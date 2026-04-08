@@ -1,0 +1,4 @@
+# add this member to your existing workspace Cargo.toml
+members = [
+  "apps/site-pg",
+]

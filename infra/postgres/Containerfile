@@ -1,9 +1,6 @@
 FROM postgres:18
 
-# На первом auth milestone лучше не тащить лишние extensions.
-# Если позже реально понадобится extension package:
-# RUN apt-get update \
-#   && apt-get install -y --no-install-recommends postgresql-18-<extension-package> \
-#   && rm -rf /var/lib/apt/lists/*
+# Intentionally minimal on the first auth milestone.
+# Add extension OS packages here later only when they are really required.
 
 COPY initdb/ /docker-entrypoint-initdb.d/

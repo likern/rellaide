@@ -1,5 +1,7 @@
 [Unit]
 Description=Rellabs PostgreSQL
+After=network-online.target
+Wants=network-online.target
 
 [Container]
 Image=localhost/rellabs-postgres:latest
