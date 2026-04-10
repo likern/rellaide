@@ -1,0 +1,12 @@
+#!/usr/bin/env nu
+
+def main [mode?: string] {
+    let mode = ($mode | default "final")
+
+    if $mode != "final" {
+        exit 0
+    }
+
+    ^dnf -y clean all
+    ^rm -rf /var/cache/dnf
+}

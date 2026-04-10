@@ -1,0 +1,26 @@
+[Unit]
+Description=Biven PostgreSQL 18 cluster initialization
+Documentation=https://www.postgresql.org/docs/current/app-initdb.html
+ConditionPathExists=!/var/lib/biven/data/PG_VERSION
+After=local-fs.target
+
+[Service]
+Type=oneshot
+User=postgres
+Group=postgres
+UMask=0077
+
+StateDirectory=biven
+StateDirectoryMode=0700
+
+Environment=PGDATA=/var/lib/biven/data
+Environment=LANG=en_US.UTF-8
+
+ExecStart=/usr/pgsql-18/bin/initdb \
+    -D ${PGDATA} \
+    --username=postgres \
+    --auth-local=peer \
+    --auth-host=scram-sha-256
+
+[Install]
+WantedBy=multi-user.target

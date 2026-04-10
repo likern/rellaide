@@ -1,0 +1,43 @@
+[Unit]
+Description=Biven PostgreSQL 18 (PGDG) Portable Service
+Documentation=https://www.postgresql.org/download/linux/redhat/
+Documentation=https://systemd.io/PORTABLE_SERVICES/
+After=network.target biven-initdb.service
+Wants=biven-initdb.service
+
+[Service]
+Type=exec
+User=postgres
+Group=postgres
+UMask=0077
+
+StateDirectory=biven
+StateDirectoryMode=0700
+
+RuntimeDirectory=biven
+RuntimeDirectoryMode=0755
+
+Environment=PGDATA=/var/lib/biven/data
+Environment=LANG=en_US.UTF-8
+
+ExecStart=/usr/pgsql-18/bin/postgres -D ${PGDATA} -c unix_socket_directories=/run/biven
+ExecReload=/bin/kill -HUP $MAINPID
+
+Restart=on-failure
+RestartSec=2s
+TimeoutStopSec=120s
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+ProtectKernelModules=yes
+LockPersonality=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

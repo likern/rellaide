@@ -1,0 +1,21 @@
+#!/usr/bin/env nu
+
+def main [] {
+    # mkdir "/proc"
+    # mkdir "/sys"
+    # mkdir "/dev"
+    # mkdir "/run"
+    # mkdir "/tmp"
+    # mkdir "/var"
+    # mkdir "/var/tmp"
+    # mkdir "/etc"
+
+    # touch "/etc/resolv.conf"
+    # touch "/etc/machine-id"
+
+    let list = ["", "PORTABLE_PREFIXES=biven", "PORTABLE_SCOPE=system"]
+    let content = ($list | str join "\n")
+
+    let os_release = "/usr/lib/os-release"
+    open --raw $os_release | ($in + $content) | save -f $in
+}
