@@ -6,6 +6,7 @@ After=network.target biven-initdb.service
 Wants=biven-initdb.service
 
 [Service]
+RootImage=/mkosi.output/biven_18.3
 Type=exec
 User=biven
 Group=biven
