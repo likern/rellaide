@@ -1,4 +1,5 @@
 node_modules/
+mkosi.output/
 dist/
 packages/i18n/src/generated/
 /.zed/

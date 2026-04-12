@@ -7,8 +7,9 @@ Wants=biven-initdb.service
 
 [Service]
 Type=exec
-User=postgres
-Group=postgres
+User=biven
+Group=biven
+DynamicUser=yes
 UMask=0077
 
 StateDirectory=biven

@@ -6,19 +6,23 @@ After=local-fs.target
 
 [Service]
 Type=oneshot
-User=postgres
-Group=postgres
+User=biven
+Group=biven
+DynamicUser=yes
 UMask=0077
 
 StateDirectory=biven
 StateDirectoryMode=0700
+
+RuntimeDirectory=biven
+RuntimeDirectoryMode=0755
 
 Environment=PGDATA=/var/lib/biven/data
 Environment=LANG=en_US.UTF-8
 
 ExecStart=/usr/pgsql-18/bin/initdb \
     -D ${PGDATA} \
-    --username=postgres \
+    --username=biven \
     --auth-local=peer \
     --auth-host=scram-sha-256
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env nu
 
-def main [] {
+def "main final" [] {
     # mkdir "/proc"
     # mkdir "/sys"
     # mkdir "/dev"
@@ -17,5 +17,6 @@ def main [] {
     let content = ($list | str join "\n")
 
     let os_release = "/usr/lib/os-release"
-    open --raw $os_release | ($in + $content) | save -f $in
+    open --raw $os_release | ($in + $content) | save -f $os_release
+    open --raw $os_release
 }
