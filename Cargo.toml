@@ -1,7 +1,8 @@
 [workspace]
 members = [
-  "apps/site-api",
-  "apps/site-pg"
+  # "apps/site-api",
+  # "apps/site-pg",
+  "apps/biven"
   # "apps/desktop/src-tauri",
   # "crates/domain",
   # "crates/application",
